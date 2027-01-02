@@ -1,18 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { TRAJETO_LACO } from "./RotaDeVoo";
-import { asset } from "@/lib/asset";
-import { empresa } from "@/dados/empresa";
+import { QUADRO_MONOGRAMA, TRACO_C, TRACO_T } from "./tracos";
 
 /**
  * Abertura da marca.
  *
- * O laço tracejado do logo se desenha, o avião de papel percorre a volta e o
- * logo assenta no centro antes da cortina subir. Usa o motivo que já existe na
- * identidade — não é um carregador genérico.
+ * O C do monograma se desenha no sentido do traço, o T assenta dentro dele e a
+ * cortina sobe. É o próprio símbolo da marca, não um carregador genérico.
  *
  * Vive no layout de propósito: monta uma vez por carregamento de página e
  * sobrevive à navegação client-side, então nunca repete durante a sessão.
@@ -82,56 +78,38 @@ export function AberturaMarca() {
           // `pointer-events-none`: a cortina não precisa receber clique (pular é
           // via listener no window) e assim jamais bloqueia a página, mesmo que
           // a animação de saída falhe.
-          className="abertura grao grao-inverso pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-marinho-950"
+          className="abertura grao grao-inverso pointer-events-none fixed inset-0 z-[100] grid place-items-center bg-marrom-500 text-papel"
           // Cortina de teatro: a borda de baixo sobe e o palco aparece por baixo.
           initial={{ clipPath: "inset(0% 0% 0% 0%)" }}
           animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
           exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
           transition={{ duration: 0.75, ease: curva }}
         >
-          <div className="relative size-[min(60vw,20rem)]">
-            <svg viewBox="0 0 400 400" fill="none" className="h-full w-full">
-              <motion.path
-                d={TRAJETO_LACO}
-                stroke="var(--color-marinho-400)"
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeDasharray="9 15"
-                initial={{ pathLength: 0, opacity: 0.2 }}
-                animate={{ pathLength: 1, opacity: 0.75 }}
-                transition={{ duration: 0.7, ease: "easeInOut" }}
-              />
+          <svg viewBox={QUADRO_MONOGRAMA} fill="currentColor" className="w-[min(38vw,11rem)]">
+            <defs>
+              {/* Arco grosso que acompanha o C e o descobre da ponta de cima à de baixo. */}
+              <mask id="abertura-curva" maskUnits="userSpaceOnUse" x="-20" y="-20" width="335" height="362">
+                <motion.path
+                  d="M 262 62 A 140 144 0 1 0 296 150"
+                  fill="none"
+                  stroke="#fff"
+                  strokeWidth={110}
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.75, ease: "easeInOut" }}
+                />
+              </mask>
+            </defs>
 
-              <motion.g
-                style={{ offsetPath: `path("${TRAJETO_LACO}")`, offsetRotate: "auto" }}
-                initial={{ offsetDistance: "0%", opacity: 0 }}
-                animate={{ offsetDistance: "100%", opacity: [0, 1, 1, 0] }}
-                transition={{ duration: 0.74, delay: 0.03, ease: "easeInOut" }}
-              >
-                <g transform="translate(-13 -13)">
-                  <path d="M26 3 2 13.4l9.1 2.6L26 3Z" fill="var(--color-carmim-400)" />
-                  <path d="M26 3 11.1 16v9l4.4-5.3L26 3Z" fill="var(--color-carmim-600)" />
-                  <path d="M11.1 16 26 3l-10.5 16.7L11.1 16Z" fill="var(--color-carmim-500)" />
-                </g>
-              </motion.g>
-            </svg>
+            <path d={TRACO_C} mask="url(#abertura-curva)" />
 
-            <motion.div
-              className="absolute inset-[18%] grid place-items-center"
-              initial={{ opacity: 0, scale: 0.94 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.5, ease: curva }}
-            >
-              <Image
-                src={asset("/marca/logo-ivory.png")}
-                alt={empresa.nome}
-                width={260}
-                height={260}
-                priority
-                className="h-full w-full object-contain"
-              />
-            </motion.div>
-          </div>
+            <motion.path
+              d={TRACO_T}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.45, ease: curva }}
+            />
+          </svg>
         </motion.div>
       )}
     </AnimatePresence>
