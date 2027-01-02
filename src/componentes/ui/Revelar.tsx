@@ -53,6 +53,10 @@ export function Revelar({
 /**
  * Revela palavra a palavra. Reservado para os títulos de abertura de seção —
  * usar em texto corrido deixa a leitura irritante.
+ *
+ * Quem observa a entrada em cena é o texto inteiro, não cada palavra: a palavra
+ * começa fora da própria máscara, então o navegador a considera invisível e a
+ * animação dela nunca dispararia.
  */
 export function RevelarTexto({
   texto,
@@ -69,14 +73,17 @@ export function RevelarTexto({
   if (semMovimento) return <span className={className}>{texto}</span>;
 
   return (
-    <span className={cn("inline", className)}>
+    <motion.span
+      className={cn("inline", className)}
+      initial="oculto"
+      whileInView="visivel"
+      viewport={{ once: true, margin: "-10% 0px" }}
+    >
       {palavras.map((palavra, indice) => (
-        <span key={`${palavra}-${indice}`} className="inline-block overflow-hidden align-bottom">
+        <span key={`${palavra}-${indice}`} className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom">
           <motion.span
             className="inline-block"
-            initial={{ y: "108%" }}
-            whileInView={{ y: 0 }}
-            viewport={{ once: true, margin: "-10% 0px" }}
+            variants={{ oculto: { y: "118%" }, visivel: { y: 0 } }}
             transition={{
               duration: 1,
               delay: atraso + indice * 0.055,
@@ -88,6 +95,6 @@ export function RevelarTexto({
           </motion.span>
         </span>
       ))}
-    </span>
+    </motion.span>
   );
 }
