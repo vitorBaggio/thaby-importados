@@ -2,18 +2,18 @@ import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type Variante = "solido" | "contorno" | "fantasma" | "carmim";
+type Variante = "solido" | "contorno" | "fantasma" | "marca";
 type Porte = "md" | "lg";
 
 const variantes: Record<Variante, string> = {
   solido:
-    "bg-marinho-900 text-marfim-puro hover:bg-marinho-800 border border-marinho-900 hover:border-marinho-800",
+    "bg-marrom-900 text-papel-puro hover:bg-marrom-800 border border-marrom-900 hover:border-marrom-800",
   contorno:
-    "border border-marinho-500/30 text-marinho-900 hover:border-marinho-500/60 hover:bg-marinho-500/[0.05]",
+    "border border-marrom-500/30 text-marrom-900 hover:border-marrom-500/60 hover:bg-marrom-500/[0.05]",
   fantasma:
-    "text-marinho-800/70 hover:text-marinho-900 border border-transparent",
-  carmim:
-    "bg-carmim-500 text-marfim-puro hover:bg-carmim-600 border border-carmim-500 hover:border-carmim-600",
+    "text-marrom-800/85 hover:text-marrom-900 border border-transparent",
+  marca:
+    "bg-marrom-500 text-papel-puro hover:bg-marrom-600 border border-marrom-500 hover:border-marrom-600",
 };
 
 const portes: Record<Porte, string> = {
@@ -101,14 +101,14 @@ export function LinkSublinhado({
     <Link
       href={href}
       className={cn(
-        "group/link relative inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.16em] text-marinho-800/75 transition-colors duration-400 hover:text-marinho-900",
+        "group/link relative inline-flex items-center gap-2 text-[0.8125rem] uppercase tracking-[0.16em] text-marrom-800/85 transition-colors duration-400 hover:text-marrom-900",
         className,
       )}
       {...props}
     >
       <span className="relative">
         {children}
-        <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-carmim-500 transition-transform duration-500 ease-[var(--ease-suave)] group-hover/link:scale-x-100" />
+        <span className="absolute -bottom-1.5 left-0 h-px w-full origin-left scale-x-0 bg-marrom-500 transition-transform duration-500 ease-[var(--ease-suave)] group-hover/link:scale-x-100" />
       </span>
     </Link>
   );

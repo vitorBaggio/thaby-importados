@@ -1,12 +1,11 @@
 /**
- * Dados institucionais da Thaby Importados.
+ * Dados institucionais da Casa Thaby.
  * Extraídos do cadastro oficial da loja no catálogo atual — não inventar valores aqui.
  */
 
 export const empresa = {
-  nome: "Thaby Importados",
-  nomeCurto: "Thaby",
-  descritor: "Importados selecionados",
+  nome: "Casa Thaby",
+  frase: "Do essencial ao extraordinário",
   cnpj: "41.639.143/0001-25",
   fundacao: 2018,
 
@@ -37,8 +36,9 @@ export const empresa = {
   catalogoOperacional: "https://thabyimportados.catalogomobile.com.br/",
 
   cores: {
-    primaria: "#3b548f",
-    secundaria: "#bb3c45",
+    primaria: "#7e5c50",
+    secundaria: "#634a2d",
+    fundo: "#f5f5f5",
   },
 } as const;
 
@@ -62,9 +62,9 @@ export const equipe = [
 ] as const;
 
 export const mensagensPadrao = {
-  geral: "Olá! Vim pelo site da Thaby Importados e gostaria de mais informações.",
+  geral: "Olá! Vim pelo site da Casa Thaby e gostaria de mais informações.",
   catalogo:
-    "Olá! Vim pelo site e gostaria de receber o catálogo completo da Thaby Importados.",
+    "Olá! Vim pelo site e gostaria de receber o catálogo completo da Casa Thaby.",
   encomenda:
-    "Olá! Vim pelo site e gostaria de fazer uma encomenda personalizada com a Thaby Importados.",
+    "Olá! Vim pelo site e gostaria de fazer uma encomenda personalizada com a Casa Thaby.",
 } as const;

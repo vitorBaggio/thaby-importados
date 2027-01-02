@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Gilda_Display, Montserrat } from "next/font/google";
 
 import "./globals.css";
 
@@ -13,26 +13,28 @@ import { GavetaOrcamento } from "@/componentes/orcamento/GavetaOrcamento";
 import { empresa } from "@/dados/empresa";
 import { urlBase } from "@/lib/site";
 
-/** Serifada de alto contraste para títulos — o par natural do logo manuscrito. */
-const display = Cormorant_Garamond({
+/** Serifada larga e contrastada, a mais próxima do nome no logo (The Seasons). */
+const display = Gilda_Display({
   variable: "--fonte-display",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: "400",
   display: "swap",
 });
 
-/** Geométrica para interface: caixa alta com tracking largo fica impecável. */
-const sans = Jost({
+/** A mesma sem serifa da frase do logo, para toda a interface. */
+const sans = Montserrat({
   variable: "--fonte-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
+/** Marca primeiro, depois o que vende: é o que aparece na busca e na aba. */
+const tituloSite = `${empresa.nome} · Importados de beleza, perfumaria e moda`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(urlBase),
   title: {
-    default: `${empresa.nome} · Importados selecionados`,
+    default: tituloSite,
     template: `%s · ${empresa.nome}`,
   },
   description:
@@ -55,13 +57,13 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: urlBase,
     siteName: empresa.nome,
-    title: `${empresa.nome} · Importados selecionados`,
+    title: tituloSite,
     description:
       "Curadoria de importados de beleza, perfumaria, moda e acessórios. Para todo o Brasil.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${empresa.nome} · Importados selecionados`,
+    title: tituloSite,
     description:
       "Curadoria de importados de beleza, perfumaria, moda e acessórios.",
   },
@@ -74,7 +76,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf9f5",
+  themeColor: empresa.cores.fundo,
   colorScheme: "light",
 };
 
@@ -86,12 +88,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         {/*
-          As entradas de scroll começam em opacity 0 no HTML servido. Sem JS
+          As entradas de scroll começam em opacity 0, e os títulos fora da máscara. Sem JS
           elas nunca animariam e o site ficaria em branco — inclusive para
           rastreadores que não executam script. Este bloco devolve tudo.
         */}
         <noscript>
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1!important;transform:none!important}[style*="translateY("]{transform:none!important}`}</style>
         </noscript>
       </head>
 
