@@ -13,7 +13,7 @@ import {
   subtotal,
   temPreco,
 } from "./pedido";
-import { AviaoDePapel, LacoTracejado } from "@/componentes/marca/RotaDeVoo";
+import { Simbolo, CurvaMonograma } from "@/componentes/marca/Monograma";
 
 /**
  * Gaveta lateral com a seleção do cliente e a soma ao vivo.
@@ -32,7 +32,7 @@ export function GavetaOrcamento() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45 }}
             onClick={fechar}
-            className="fixed inset-0 z-[70] bg-marinho-900/45 backdrop-blur-sm"
+            className="fixed inset-0 z-[70] bg-marrom-900/45 backdrop-blur-sm"
           />
 
           <motion.aside
@@ -43,19 +43,19 @@ export function GavetaOrcamento() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-y-0 right-0 z-[80] flex w-full max-w-md flex-col border-l border-marinho-500/12 bg-fundo"
+            className="fixed inset-y-0 right-0 z-[80] flex w-full max-w-md flex-col border-l border-marrom-500/12 bg-fundo"
           >
-            <LacoTracejado
-              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 text-marinho-500/12"
+            <CurvaMonograma
+              className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 text-marrom-500/10"
             />
 
-            <header className="relative flex items-start justify-between gap-6 border-b border-marinho-500/12 px-7 py-7">
+            <header className="relative flex items-start justify-between gap-6 border-b border-marrom-500/12 px-7 py-7">
               <div>
-                <p className="sobrescrita text-marinho-700/80">Sua seleção</p>
-                <h2 className="mt-3 font-display text-3xl font-light text-marinho-900">
+                <p className="sobrescrita text-marrom-700/90">Sua seleção</p>
+                <h2 className="mt-3 font-display text-3xl font-light text-marrom-900">
                   Seu pedido
                 </h2>
-                <p className="mt-2 font-sans text-[0.8125rem] font-light text-marinho-700/78">
+                <p className="mt-2 font-sans text-[0.8125rem] font-light text-marrom-700/90">
                   {quantidadeTotal === 0
                     ? "Nenhum item ainda"
                     : `${quantidadeTotal} ${quantidadeTotal === 1 ? "item" : "itens"}`}
@@ -66,7 +66,7 @@ export function GavetaOrcamento() {
                 type="button"
                 onClick={fechar}
                 aria-label="Fechar pedido"
-                className="-mr-2 -mt-1 grid size-10 shrink-0 place-items-center text-marinho-800/75 transition-colors duration-400 hover:text-marinho-900"
+                className="-mr-2 -mt-1 grid size-10 shrink-0 place-items-center text-marrom-800/85 transition-colors duration-400 hover:text-marrom-900"
               >
                 <X size={20} strokeWidth={1.25} />
               </button>
@@ -76,18 +76,18 @@ export function GavetaOrcamento() {
               <ListaVazia aoFechar={fechar} />
             ) : (
               <>
-                <ul className="flex-1 divide-y divide-marinho-500/10 overflow-y-auto px-7">
+                <ul className="flex-1 divide-y divide-marrom-500/10 overflow-y-auto px-7">
                   {itens.map((item) => (
                     <li key={item.id} className="py-5">
                       <Link
                         href={`/produtos/${item.slug}`}
                         onClick={fechar}
-                        className="block text-[0.9375rem] font-light leading-snug text-marinho-900/85 transition-colors duration-400 hover:text-marinho-900"
+                        className="block text-[0.9375rem] font-light leading-snug text-marrom-900/85 transition-colors duration-400 hover:text-marrom-900"
                       >
                         {item.nome}
                       </Link>
 
-                      <p className="mt-1.5 font-sans text-[0.75rem] tabular-nums text-marinho-700">
+                      <p className="mt-1.5 font-sans text-[0.75rem] tabular-nums text-marrom-700">
                         {temPreco(item)
                           ? `${formatarBRL(item.preco)} cada`
                           : "Valor sob consulta"}
@@ -97,7 +97,7 @@ export function GavetaOrcamento() {
                         <ControleQuantidade item={item} />
 
                         {temPreco(item) && (
-                          <p className="font-sans text-[0.875rem] tabular-nums text-marinho-900">
+                          <p className="font-sans text-[0.875rem] tabular-nums text-marrom-900">
                             <span className="sr-only">Subtotal: </span>
                             {formatarBRL(subtotal(item))}
                           </p>
@@ -107,13 +107,13 @@ export function GavetaOrcamento() {
                   ))}
                 </ul>
 
-                <footer className="border-t border-marinho-500/12 px-7 py-7">
+                <footer className="border-t border-marrom-500/12 px-7 py-7">
                   <div className="flex items-baseline justify-between gap-4">
-                    <p className="sobrescrita text-marinho-700">Total estimado</p>
-                    <ValorTotal className="font-display text-3xl font-light tabular-nums text-marinho-900" />
+                    <p className="sobrescrita text-marrom-700">Total estimado</p>
+                    <ValorTotal className="whitespace-nowrap font-display text-3xl font-light tabular-nums text-marrom-900" />
                   </div>
 
-                  <p className="mt-3 text-[0.8125rem] font-light leading-relaxed legivel text-marinho-700">
+                  <p className="mt-3 text-[0.8125rem] font-light leading-relaxed legivel text-marrom-700">
                     {NOTA_TOTAL}
                     {sobConsulta && ` ${NOTA_SOB_CONSULTA}`}
                   </p>
@@ -121,16 +121,16 @@ export function GavetaOrcamento() {
                   <Link
                     href="/checkout"
                     onClick={fechar}
-                    className="mt-5 flex h-14 w-full items-center justify-center gap-3 bg-carmim-500 font-sans text-[0.8125rem] uppercase tracking-[0.18em] text-marfim-puro transition-colors duration-500 hover:bg-carmim-600"
+                    className="mt-5 flex h-14 w-full items-center justify-center gap-3 bg-marrom-500 font-sans text-[0.8125rem] uppercase tracking-[0.18em] text-papel-puro transition-colors duration-500 hover:bg-marrom-600"
                   >
-                    <AviaoDePapel className="h-4 w-4 [&_path]:fill-current" />
+                    <Simbolo className="h-5 w-5" />
                     Finalizar pedido
                   </Link>
 
                   <button
                     type="button"
                     onClick={limpar}
-                    className="mt-4 w-full font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marinho-700/72 transition-colors duration-400 hover:text-marinho-700/85"
+                    className="mt-4 w-full font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marrom-700/90 transition-colors duration-400 hover:text-marrom-900"
                   >
                     Esvaziar lista
                   </button>
@@ -147,15 +147,15 @@ export function GavetaOrcamento() {
 function ListaVazia({ aoFechar }: { aoFechar: () => void }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-6 px-10 text-center">
-      <AviaoDePapel className="h-9 w-9 opacity-40" />
-      <p className="text-[0.9375rem] font-light leading-relaxed legivel text-marinho-700/78">
-        Navegue pelo catálogo e toque no <span className="text-marinho-900">+</span>{" "}
+      <Simbolo className="h-9 w-9 opacity-40" />
+      <p className="text-[0.9375rem] font-light leading-relaxed legivel text-marrom-700/90">
+        Navegue pelo catálogo e toque no <span className="text-marrom-900">+</span>{" "}
         de cada peça para montar sua seleção.
       </p>
       <Link
         href="/catalogo"
         onClick={aoFechar}
-        className="inline-flex h-12 items-center border border-marinho-500/28 px-8 font-sans text-[0.75rem] uppercase tracking-[0.18em] text-marinho-900 transition-colors duration-500 hover:border-marinho-900"
+        className="inline-flex h-12 items-center border border-marrom-500/28 px-8 font-sans text-[0.75rem] uppercase tracking-[0.18em] text-marrom-900 transition-colors duration-500 hover:border-marrom-900"
       >
         Ver catálogo
       </Link>

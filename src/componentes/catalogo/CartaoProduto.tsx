@@ -48,7 +48,7 @@ export function CartaoProduto({
             O filete é obrigatório no tema claro: o packshot tem fundo branco e,
             sem moldura, a foto sangraria direto na página.
           */}
-          <div className="relative aspect-[4/5] overflow-hidden border border-marinho-500/10 bg-ladrilho">
+          <div className="relative aspect-[4/5] overflow-hidden border border-marrom-500/10 bg-ladrilho">
             {produto.imagem ? (
               <RevelarImagem atraso={atraso}>
                 <Image
@@ -69,7 +69,7 @@ export function CartaoProduto({
             )}
 
             {/* Véu que escurece de leve no hover, para o botão ganhar contraste */}
-            <span className="pointer-events-none absolute inset-0 bg-marinho-900/0 transition-colors duration-700 group-hover/cartao:bg-marinho-900/[0.06]" />
+            <span className="pointer-events-none absolute inset-0 bg-marrom-900/0 transition-colors duration-700 group-hover/cartao:bg-marrom-900/[0.06]" />
           </div>
         </ViewTransition>
       </Link>
@@ -89,37 +89,37 @@ export function CartaoProduto({
           "md:translate-y-1 md:opacity-0 md:group-hover/cartao:translate-y-0 md:group-hover/cartao:opacity-100",
           "focus-visible:translate-y-0 focus-visible:opacity-100",
           selecionado
-            ? "border-carmim-500 bg-carmim-500 text-marfim-puro md:translate-y-0 md:opacity-100"
-            : "border-marinho-900/12 bg-fundo/90 text-marinho-800 hover:border-marinho-900/30",
+            ? "border-marrom-500 bg-marrom-500 text-papel-puro md:translate-y-0 md:opacity-100"
+            : "border-marrom-900/12 bg-fundo/90 text-marrom-800 hover:border-marrom-900/30",
         )}
       >
         {selecionado ? <Check size={15} strokeWidth={1.75} /> : <Plus size={15} strokeWidth={1.5} />}
       </button>
 
       <div className="flex flex-1 flex-col pt-5">
-        <span className="sobrescrita text-[0.5625rem] text-carmim-500">
+        <span className="sobrescrita text-[0.5625rem] text-bronze-500">
           {produto.marca ?? categoria?.nome ?? "Importado"}
         </span>
 
         <h3 className="mt-2.5 text-[1.0625rem] font-normal leading-snug legivel">
           <Link
             href={`/produtos/${produto.slug}`}
-            className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat text-marinho-900/90 transition-[background-size,color] duration-600 ease-[var(--ease-suave)] hover:text-marinho-900 group-hover/cartao:bg-[length:100%_1px]"
+            className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat text-marrom-900/90 transition-[background-size,color] duration-600 ease-[var(--ease-suave)] hover:text-marrom-900 group-hover/cartao:bg-[length:100%_1px]"
           >
             {produto.nome}
           </Link>
         </h3>
 
-        <p className="mt-auto flex flex-wrap items-baseline gap-x-2.5 pt-4 font-sans text-[0.8125rem] tabular-nums text-marinho-900">
+        <p className="mt-auto flex flex-wrap items-baseline gap-x-2.5 pt-4 font-sans text-[0.8125rem] tabular-nums text-marrom-900">
           {produto.precoAnterior != null && (
-            <s className="text-[0.75rem] text-marinho-700/60">
+            <s className="text-[0.75rem] text-marrom-700/90">
               <span className="sr-only">De </span>
               {precoFormatado(produto.precoAnterior)}
             </s>
           )}
           {produto.precoAnterior != null && <span className="sr-only">por </span>}
           {precoFormatado(produto.preco) ?? (
-            <span className="text-[0.6875rem] uppercase tracking-[0.18em] text-marinho-700/75">
+            <span className="text-[0.6875rem] uppercase tracking-[0.18em] text-marrom-700/90">
               Sob consulta
             </span>
           )}

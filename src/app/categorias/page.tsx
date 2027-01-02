@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import { CabecalhoPagina } from "@/componentes/layout/CabecalhoPagina";
 import { CartaoCategoria } from "@/componentes/catalogo/CartaoCategoria";
 import { Migalhas } from "@/componentes/seo/DadosEstruturados";
-import { RotaDeVoo } from "@/componentes/marca/RotaDeVoo";
+import { FileteMonograma } from "@/componentes/marca/Monograma";
 import { categorias, totais } from "@/dados/catalogo";
 
 export const metadata: Metadata = {
   title: "Curadoria",
   description:
-    "As frentes de curadoria da Thaby Importados: beleza, moda, acessórios, alimentação, infantil, papelaria, tecnologia e mais.",
+    "As frentes de curadoria da Casa Thaby: beleza, moda, acessórios, alimentação, infantil, papelaria, tecnologia e mais.",
   alternates: { canonical: "/categorias" },
 };
 
@@ -41,7 +41,7 @@ export default function PaginaCategorias() {
         </div>
       </div>
 
-      <RotaDeVoo className="pb-20 opacity-60" />
+      <FileteMonograma className="pb-20 opacity-60" />
     </>
   );
 }

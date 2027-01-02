@@ -21,6 +21,7 @@ const negocio = {
   "@type": "Store",
   "@id": url("/#loja"),
   name: empresa.nome,
+  slogan: empresa.frase,
   description:
     "Importados selecionados de beleza, perfumaria, moda e acessórios, com curadoria própria e atendimento por WhatsApp.",
   url: url("/"),

@@ -1,5 +1,5 @@
 /**
- * Catálogo da Thaby Importados — acervo completo.
+ * Catálogo da Casa Thaby — acervo completo.
  *
  * Os dados em `catalogo-completo.json` foram extraídos do catálogo operacional
  * real da loja (categorias, subcategorias e produtos ativos, com preço, marca,
@@ -419,11 +419,11 @@ export function resumoCategoria(c: Categoria | Subcategoria): string {
  */
 const MOLDES_RESUMO = [
   (marca: string, cat: string) =>
-    `${marca} na seleção de ${cat} da Thaby Importados. Valor e disponibilidade pelo WhatsApp.`,
+    `${marca} na seleção de ${cat} da Casa Thaby. Valor e disponibilidade pelo WhatsApp.`,
   (marca: string, cat: string) =>
-    `Conheça a seleção de ${cat} da Thaby Importados, com peças da marca ${marca}.`,
+    `Conheça a seleção de ${cat} da Casa Thaby, com peças da marca ${marca}.`,
   (marca: string) =>
-    `${marca} na curadoria da Thaby Importados. Consulte valor e disponibilidade pelo WhatsApp.`,
+    `${marca} na curadoria da Casa Thaby. Consulte valor e disponibilidade pelo WhatsApp.`,
 ];
 
 export function resumoProduto(p: Produto): string {
@@ -437,9 +437,9 @@ export function resumoProduto(p: Produto): string {
     return MOLDES_RESUMO[p.id % MOLDES_RESUMO.length](marca, cat);
   }
   if (cat) {
-    return `Seleção de ${cat} da curadoria Thaby Importados. Valor e disponibilidade no WhatsApp.`;
+    return `Seleção de ${cat} da curadoria da Casa Thaby. Valor e disponibilidade no WhatsApp.`;
   }
-  return "Peça importada da curadoria Thaby Importados. Consulte disponibilidade e valor no WhatsApp.";
+  return "Peça importada da curadoria da Casa Thaby. Consulte disponibilidade e valor no WhatsApp.";
 }
 export const subcategoriaPorId = (id: number) => subPorId.get(id);
 export const superDaSubcategoria = (subId: number) => superDeSub.get(subId);

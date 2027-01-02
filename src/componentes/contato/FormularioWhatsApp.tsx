@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AviaoDePapel } from "@/componentes/marca/RotaDeVoo";
+import { Simbolo } from "@/componentes/marca/Monograma";
 import { empresa } from "@/dados/empresa";
 
 /**
@@ -16,7 +16,7 @@ export function FormularioWhatsApp() {
 
   const mensagem = useMemo(() => {
     const partes = [
-      "Olá! Vim pelo site da Thaby Importados.",
+      "Olá! Vim pelo site da Casa Thaby.",
       "",
       nome.trim() && `Meu nome é ${nome.trim()}.`,
       cidade.trim() && `Sou de ${cidade.trim()}.`,
@@ -57,7 +57,7 @@ export function FormularioWhatsApp() {
       <div className="flex flex-col gap-2.5">
         <label
           htmlFor="procura"
-          className="font-sans text-[0.5625rem] uppercase tracking-[0.22em] text-marinho-700/75"
+          className="font-sans text-[0.5625rem] uppercase tracking-[0.22em] text-marrom-700/90"
         >
           O que você procura
         </label>
@@ -67,7 +67,7 @@ export function FormularioWhatsApp() {
           value={procura}
           onChange={(evento) => setProcura(evento.target.value)}
           placeholder="Nome da peça, marca, link ou só uma descrição, a gente decifra"
-          className="resize-none border-0 border-b border-marinho-500/18 bg-transparent py-3 font-sans text-[0.9375rem] font-light leading-relaxed text-marinho-900 placeholder:text-marinho-700/68 focus:border-marinho-500/50 focus:outline-none"
+          className="resize-none border-0 border-b border-marrom-500/18 bg-transparent py-3 font-sans text-[0.9375rem] font-light leading-relaxed text-marrom-900 placeholder:text-marrom-700/90 focus:border-marrom-500/50 focus:outline-none"
         />
       </div>
 
@@ -76,13 +76,13 @@ export function FormularioWhatsApp() {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-14 items-center justify-center gap-3 bg-carmim-500 px-9 font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marfim-puro transition-colors duration-500 hover:bg-carmim-600"
+          className="inline-flex h-14 items-center justify-center gap-3 bg-marrom-500 px-9 font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-papel-puro transition-colors duration-500 hover:bg-marrom-600"
         >
-          <AviaoDePapel className="h-4 w-4 [&_path]:fill-current" />
+          <Simbolo className="h-5 w-5" />
           Abrir no WhatsApp
         </a>
 
-        <p className="max-w-xs text-[0.75rem] font-light leading-relaxed text-marinho-700/75">
+        <p className="max-w-xs text-[0.75rem] font-light leading-relaxed text-marrom-700/90">
           Abre a conversa com o texto já escrito. Você revisa e envia.
         </p>
       </div>
@@ -109,7 +109,7 @@ function Campo({
     <div className="flex flex-col gap-2.5">
       <label
         htmlFor={id}
-        className="font-sans text-[0.5625rem] uppercase tracking-[0.22em] text-marinho-700/75"
+        className="font-sans text-[0.5625rem] uppercase tracking-[0.22em] text-marrom-700/90"
       >
         {rotulo}
       </label>
@@ -120,7 +120,7 @@ function Campo({
         autoComplete={autoComplete}
         onChange={(evento) => aoMudar(evento.target.value)}
         placeholder={placeholder}
-        className="border-0 border-b border-marinho-500/18 bg-transparent py-3 font-sans text-[0.9375rem] font-light text-marinho-900 placeholder:text-marinho-700/68 focus:border-marinho-500/50 focus:outline-none"
+        className="border-0 border-b border-marrom-500/18 bg-transparent py-3 font-sans text-[0.9375rem] font-light text-marrom-900 placeholder:text-marrom-700/90 focus:border-marrom-500/50 focus:outline-none"
       />
     </div>
   );

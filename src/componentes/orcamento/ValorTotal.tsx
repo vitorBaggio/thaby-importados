@@ -14,13 +14,13 @@ export function ValorTotal({ className }: { className: string }) {
   if (erroRecuperacao) {
     return (
       <div role="alert" className="text-right">
-        <p className="text-[0.8125rem] font-light leading-relaxed text-marinho-800">
+        <p className="text-[0.8125rem] font-light leading-relaxed text-marrom-800">
           Não conseguimos carregar os preços agora.
         </p>
         <button
           type="button"
           onClick={tentarRecuperarDeNovo}
-          className="mt-2 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-carmim-600 underline underline-offset-4 transition-colors duration-400 hover:text-carmim-500"
+          className="mt-2 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-bronze-600 underline underline-offset-4 transition-colors duration-400 hover:text-marrom-900"
         >
           Tentar de novo
         </button>
@@ -31,7 +31,7 @@ export function ValorTotal({ className }: { className: string }) {
   return (
     <p aria-live="polite" className={className}>
       {recuperandoPrecos ? (
-        <span className="font-sans text-[0.8125rem] font-light text-marinho-700">
+        <span className="font-sans text-[0.8125rem] font-light text-marrom-700">
           Carregando preços do pedido...
         </span>
       ) : (

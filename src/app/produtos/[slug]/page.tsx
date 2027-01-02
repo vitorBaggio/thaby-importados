@@ -10,7 +10,7 @@ import { Revelar } from "@/componentes/ui/Revelar";
 import { CartaoProduto } from "@/componentes/catalogo/CartaoProduto";
 import { AcoesProduto } from "@/componentes/catalogo/AcoesProduto";
 import { DadosProduto, Migalhas } from "@/componentes/seo/DadosEstruturados";
-import { LacoTracejado } from "@/componentes/marca/RotaDeVoo";
+import { CurvaMonograma } from "@/componentes/marca/Monograma";
 import {
   categoriaPorId,
   precoFormatado,
@@ -47,7 +47,7 @@ export async function generateMetadata({
     alternates: { canonical: `/produtos/${produto.slug}` },
     openGraph: {
       type: "website",
-      title: `${produto.nome} · Thaby Importados`,
+      title: `${produto.nome} · Casa Thaby`,
       description: resumo,
       images: produto.imagem ? [{ url: produto.imagem }] : undefined,
     },
@@ -92,20 +92,20 @@ export default async function PaginaProduto({
 
       <div className="area pb-24 pt-28 md:pt-36">
         <nav aria-label="Trilha de navegação">
-          <ol className="flex flex-wrap items-center gap-2 font-sans text-[0.625rem] uppercase tracking-[0.18em] text-marinho-700/75">
+          <ol className="flex flex-wrap items-center gap-2 font-sans text-[0.625rem] uppercase tracking-[0.18em] text-marrom-700/90">
             {trilha.map((item, indice) => {
               const ultimo = indice === trilha.length - 1;
               return (
                 <li key={item.caminho} className="flex items-center gap-2">
                   {ultimo ? (
-                    <span className="line-clamp-1 max-w-[16rem] text-marinho-700/85">
+                    <span className="line-clamp-1 max-w-[16rem] text-marrom-700/90">
                       {item.nome}
                     </span>
                   ) : (
                     <>
                       <Link
                         href={item.caminho}
-                        className="transition-colors duration-400 hover:text-marinho-900"
+                        className="transition-colors duration-400 hover:text-marrom-900"
                       >
                         {item.nome}
                       </Link>
@@ -129,7 +129,7 @@ export default async function PaginaProduto({
             share="morph"
             default="none"
           >
-            <figure className="relative aspect-square overflow-hidden border border-marinho-500/10 bg-ladrilho lg:sticky lg:top-28">
+            <figure className="relative aspect-square overflow-hidden border border-marrom-500/10 bg-ladrilho lg:sticky lg:top-28">
               {produto.imagem ? (
                 <Image
                   src={produto.imagem}
@@ -140,13 +140,13 @@ export default async function PaginaProduto({
                   className="object-contain p-10 md:p-16"
                 />
               ) : (
-                <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-marfim to-areia">
-                  <LacoTracejado className="absolute -right-20 -top-20 h-80 w-80 text-marinho-500/10" />
+                <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-papel to-areia">
+                  <CurvaMonograma className="absolute -right-20 -top-20 h-80 w-80 text-marrom-500/8" />
                   <span className="relative flex flex-col items-center gap-5">
-                    <span className="font-display text-7xl font-light text-marinho-500/30">
+                    <span className="font-display text-7xl font-light text-marrom-600">
                       {iniciais(produto.marca ?? produto.nome)}
                     </span>
-                    <span className="sobrescrita text-[0.5625rem] text-marinho-600/80">
+                    <span className="sobrescrita text-[0.5625rem] text-marrom-600">
                       Foto sob consulta
                     </span>
                   </span>
@@ -158,13 +158,13 @@ export default async function PaginaProduto({
           <div className="lg:py-4">
             <Revelar>
               <div className="flex items-center gap-3">
-                <span className="sobrescrita text-carmim-600">
+                <span className="sobrescrita text-bronze-600">
                   {produto.marca ?? categoria?.nome ?? "Importado"}
                 </span>
                 {produto.destaque && (
                   <>
-                    <span className="size-1 rotate-45 bg-marinho-500/40" />
-                    <span className="sobrescrita text-marinho-700/75">
+                    <span className="size-1 rotate-45 bg-marrom-500/40" />
+                    <span className="sobrescrita text-marrom-700/90">
                       Destaque
                     </span>
                   </>
@@ -173,33 +173,33 @@ export default async function PaginaProduto({
             </Revelar>
 
             <Revelar atraso={0.06}>
-              <h1 className="mt-6 text-fluid-xl font-light leading-[1.12] equilibrio text-marinho-900">
+              <h1 className="mt-6 text-fluid-xl font-light leading-[1.12] equilibrio text-marrom-900">
                 {produto.nome}
               </h1>
             </Revelar>
 
             <Revelar atraso={0.12}>
-              <p className="mt-7 max-w-lg text-fluid-base font-light leading-relaxed legivel text-marinho-800/70">
+              <p className="mt-7 max-w-lg text-fluid-base font-light leading-relaxed legivel text-marrom-800/85">
                 {resumoProduto(produto)}
               </p>
             </Revelar>
 
             <Revelar atraso={0.18}>
-              <div className="mt-10 border-y border-marinho-500/12 py-7">
+              <div className="mt-10 border-y border-marrom-500/12 py-7">
                 {produto.precoAnterior != null && (
-                  <p className="mb-2 flex items-center gap-3 font-sans text-[0.8125rem] tabular-nums text-marinho-700/70">
-                    <span className="sobrescrita text-[0.5625rem] text-carmim-600">Sale</span>
+                  <p className="mb-2 flex items-center gap-3 font-sans text-[0.8125rem] tabular-nums text-marrom-700/90">
+                    <span className="sobrescrita text-[0.5625rem] text-bronze-600">Sale</span>
                     <s>
                       <span className="sr-only">De </span>
                       {precoFormatado(produto.precoAnterior)}
                     </s>
                   </p>
                 )}
-                <p className="font-display text-4xl font-light text-marinho-900">
+                <p className="font-display text-4xl font-light text-marrom-900">
                   {produto.precoAnterior != null && <span className="sr-only">Por </span>}
                   {preco ?? "Sob consulta"}
                 </p>
-                <p className="mt-2.5 max-w-sm text-[0.8125rem] font-light leading-relaxed text-marinho-700/75">
+                <p className="mt-2.5 max-w-sm text-[0.8125rem] font-light leading-relaxed text-marrom-700/90">
                   {preco
                     ? "Valor de referência do acervo. Confirme disponibilidade e condições no WhatsApp antes de fechar."
                     : "O valor depende do câmbio e do lote em que a peça entra. A Thaby fecha o preço com você antes de comprar."}
@@ -217,10 +217,10 @@ export default async function PaginaProduto({
               <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-7">
                 {ficha.map((linha) => (
                   <div key={linha.rotulo}>
-                    <dt className="font-sans text-[0.5625rem] uppercase tracking-[0.22em] text-marinho-700/72">
+                    <dt className="font-sans text-[0.5625rem] uppercase tracking-[0.22em] text-marrom-700/90">
                       {linha.rotulo}
                     </dt>
-                    <dd className="mt-2 text-[0.9375rem] font-light text-marinho-900/80">
+                    <dd className="mt-2 text-[0.9375rem] font-light text-marrom-900/80">
                       {linha.valor}
                     </dd>
                   </div>
@@ -232,9 +232,9 @@ export default async function PaginaProduto({
       </div>
 
       {sugestoes.length > 0 && (
-        <section className="border-t border-marinho-500/10 py-20 md:py-28">
+        <section className="border-t border-marrom-500/10 py-20 md:py-28">
           <div className="area">
-            <h2 className="font-display text-2xl font-light text-marinho-900/85 md:text-3xl">
+            <h2 className="font-display text-2xl font-light text-marrom-900/85 md:text-3xl">
               Também no acervo
             </h2>
 

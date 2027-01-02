@@ -2,7 +2,7 @@ import { ArrowRight } from "lucide-react";
 import { CabecalhoSecao, Secao } from "@/componentes/ui/Secao";
 import { BotaoLink } from "@/componentes/ui/Botao";
 import { CartaoCategoria } from "@/componentes/catalogo/CartaoCategoria";
-import { RotaDeVoo } from "@/componentes/marca/RotaDeVoo";
+import { FileteMonograma } from "@/componentes/marca/Monograma";
 import { categorias } from "@/dados/catalogo";
 
 export function CategoriasDestaque() {
@@ -10,7 +10,7 @@ export function CategoriasDestaque() {
   const grade = demais.slice(0, 3);
 
   return (
-    <Secao id="categorias" className="border-t border-marinho-500/10">
+    <Secao id="categorias" className="border-t border-marrom-500/10">
       <div className="area">
         <CabecalhoSecao
           numero="02"
@@ -45,7 +45,7 @@ export function CategoriasDestaque() {
         </div>
       </div>
 
-      <RotaDeVoo className="mt-24 opacity-70 md:mt-32" />
+      <FileteMonograma className="mt-24 opacity-70 md:mt-32" />
     </Secao>
   );
 }

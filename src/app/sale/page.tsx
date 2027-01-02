@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CabecalhoPagina } from "@/componentes/layout/CabecalhoPagina";
 import { GradeProdutos } from "@/componentes/catalogo/GradeProdutos";
 import { Migalhas } from "@/componentes/seo/DadosEstruturados";
-import { LacoTracejado } from "@/componentes/marca/RotaDeVoo";
+import { CurvaMonograma } from "@/componentes/marca/Monograma";
 import { Revelar } from "@/componentes/ui/Revelar";
 import { BotaoLink, LinkSublinhado } from "@/componentes/ui/Botao";
 import { saleResumo } from "@/dados/catalogo";
@@ -11,7 +11,7 @@ import { linkWhatsApp } from "@/dados/empresa";
 export const metadata: Metadata = {
   title: "Sale",
   description:
-    "Oportunidades especiais da Thaby Importados: produtos selecionados, últimas unidades e achados com preços irresistíveis. Monte sua lista e confirme pelo WhatsApp.",
+    "Oportunidades especiais da Casa Thaby: produtos selecionados, últimas unidades e achados com preços irresistíveis. Monte sua lista e confirme pelo WhatsApp.",
   alternates: { canonical: "/sale" },
 };
 
@@ -21,7 +21,7 @@ const trilha = [
 ];
 
 const MENSAGEM_AVISO =
-  "Olá! Quero ser avisada quando tiver novidades no Sale da Thaby.";
+  "Olá! Quero ser avisada quando tiver novidades no Sale da Casa Thaby.";
 
 export default function PaginaSale() {
   const pecas = saleResumo.length;
@@ -46,12 +46,12 @@ export default function PaginaSale() {
           <GradeProdutos produtos={saleResumo} />
         ) : (
           <Revelar>
-            <div className="relative overflow-hidden border border-marinho-500/12 bg-areia/45 px-8 py-16 text-center md:py-24">
-              <LacoTracejado className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 text-marinho-500/12" />
+            <div className="relative overflow-hidden border border-marrom-500/12 bg-areia/45 px-8 py-16 text-center md:py-24">
+              <CurvaMonograma className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 text-marrom-500/8" />
 
               <div className="relative mx-auto flex max-w-xl flex-col items-center">
-                <span className="sobrescrita text-carmim-600">Sale</span>
-                <p className="mt-6 font-display text-3xl font-light leading-tight equilibrio text-marinho-900 md:text-4xl">
+                <span className="sobrescrita text-bronze-600">Sale</span>
+                <p className="mt-6 font-display text-3xl font-light leading-tight equilibrio text-marrom-900 md:text-4xl">
                   Em breve, novas oportunidades por aqui.
                 </p>
 
@@ -59,7 +59,7 @@ export default function PaginaSale() {
                   <BotaoLink
                     href={linkWhatsApp(MENSAGEM_AVISO)}
                     externo
-                    variante="carmim"
+                    variante="marca"
                     porte="lg"
                   >
                     Avise-me pelo WhatsApp

@@ -12,7 +12,7 @@ import {
 export const metadata: Metadata = {
   title: "Catálogo",
   description:
-    "O acervo completo de importados da Thaby: beleza, perfumaria, moda, acessórios, alimentação, infantil e mais. Busque por peça ou marca e monte sua lista de orçamento.",
+    "O acervo completo de importados da Casa Thaby: beleza, perfumaria, moda, acessórios, alimentação, infantil e mais. Busque por peça ou marca e monte sua lista de orçamento.",
   alternates: { canonical: "/catalogo" },
 };
 

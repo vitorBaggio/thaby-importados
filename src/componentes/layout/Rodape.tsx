@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Mail, MessageCircle } from "lucide-react";
 import { IconeInstagram, IconeTikTok } from "@/componentes/marca/IconesSociais";
 import { Logo } from "@/componentes/marca/Logo";
-import { LacoTracejado } from "@/componentes/marca/RotaDeVoo";
+import { CurvaMonograma } from "@/componentes/marca/Monograma";
 import { categorias } from "@/dados/catalogo";
 import { empresa, linkWhatsApp, mensagensPadrao } from "@/dados/empresa";
 
@@ -19,37 +19,37 @@ export function Rodape() {
   const ano = new Date().getFullYear();
 
   return (
-    <footer className="grao grao-inverso relative overflow-hidden bg-marinho-950">
-      <LacoTracejado className="pointer-events-none absolute -left-32 top-1/4 h-[30rem] w-[30rem] text-marinho-500/5" />
+    <footer className="grao grao-inverso relative overflow-hidden bg-marrom-800">
+      <CurvaMonograma className="pointer-events-none absolute -left-32 top-1/4 h-[30rem] w-[30rem] text-marrom-300/5" />
 
       <div className="area relative py-20 md:py-24">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:gap-10">
           <div className="max-w-sm">
-            <Logo variante="marfim" tamanho={72} />
+            <Logo variante="claro" className="h-36" />
 
-            <p className="mt-7 text-[0.9375rem] font-light leading-relaxed legivel text-marinho-100/70">
-              Importados selecionados peça a peça, para todo o Brasil. O que
+            <p className="mt-7 text-[0.9375rem] font-light leading-relaxed legivel text-marrom-100/85">
+              Importados escolhidos peça a peça, para todo o Brasil. O que
               não está no catálogo, a gente busca.
             </p>
 
             <div className="mt-8 flex items-center gap-3">
               <IconeSocial
                 href={empresa.redes.instagram.url}
-                rotulo="Instagram da Thaby Importados"
+                rotulo="Instagram da Casa Thaby"
               >
                 <IconeInstagram />
               </IconeSocial>
 
               <IconeSocial
                 href={empresa.redes.tiktok.url}
-                rotulo="TikTok da Thaby Importados"
+                rotulo="TikTok da Casa Thaby"
               >
                 <IconeTikTok />
               </IconeSocial>
 
               <IconeSocial
                 href={linkWhatsApp(mensagensPadrao.geral)}
-                rotulo="WhatsApp da Thaby Importados"
+                rotulo="WhatsApp da Casa Thaby"
               >
                 <MessageCircle size={16} strokeWidth={1.4} />
               </IconeSocial>
@@ -73,7 +73,7 @@ export function Rodape() {
               </li>
             ))}
             <li>
-              <LinkRodape href="/categorias" className="text-carmim-400/80">
+              <LinkRodape href="/categorias" className="text-bronze-400">
                 Ver todas
               </LinkRodape>
             </li>
@@ -85,12 +85,12 @@ export function Rodape() {
                 href={linkWhatsApp(mensagensPadrao.geral)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-start gap-3 text-[0.875rem] font-light text-marinho-100/70 transition-colors duration-400 hover:text-marfim"
+                className="group flex items-start gap-3 text-[0.875rem] font-light text-marrom-100/85 transition-colors duration-400 hover:text-papel"
               >
                 <MessageCircle
                   size={15}
                   strokeWidth={1.4}
-                  className="mt-0.5 shrink-0 text-carmim-400/70"
+                  className="mt-0.5 shrink-0 text-bronze-400"
                 />
                 {empresa.whatsapp.exibicao}
               </a>
@@ -99,12 +99,12 @@ export function Rodape() {
             <li>
               <a
                 href={`mailto:${empresa.email}`}
-                className="group flex items-start gap-3 break-all text-[0.875rem] font-light text-marinho-100/70 transition-colors duration-400 hover:text-marfim"
+                className="group flex items-start gap-3 break-all text-[0.875rem] font-light lg:text-[0.75rem] lg:tracking-tighter xl:text-[0.875rem] xl:tracking-normal text-marrom-100/85 transition-colors duration-400 hover:text-papel"
               >
                 <Mail
                   size={15}
                   strokeWidth={1.4}
-                  className="mt-0.5 shrink-0 text-carmim-400/70"
+                  className="mt-0.5 shrink-0 text-bronze-400"
                 />
                 {empresa.email}
               </a>
@@ -112,14 +112,14 @@ export function Rodape() {
           </ColunaRodape>
         </div>
 
-        <div className="mt-16 flex flex-col gap-4 border-t border-marinho-200/8 pt-8 font-sans text-[0.6875rem] uppercase tracking-[0.16em] text-marinho-200/72 md:flex-row md:items-center md:justify-between">
+        <div className="mt-16 flex flex-col gap-4 border-t border-marrom-200/8 pt-8 font-sans text-[0.6875rem] uppercase tracking-[0.1em] text-marrom-200 sm:tracking-[0.16em] md:flex-row md:items-center md:justify-between">
           <p>
-            © {ano} {empresa.nome} · CNPJ {empresa.cnpj}
+            © {ano} {empresa.nome} · <span className="whitespace-nowrap">CNPJ {empresa.cnpj}</span>
           </p>
 
           {/* TODO(cliente): substituir pelo nome/link do estúdio antes de publicar. */}
           <p className="flex items-center gap-2">
-            <span className="hidden h-px w-6 bg-marinho-400/30 md:inline-block" />
+            <span className="hidden h-px w-6 bg-marrom-400/30 md:inline-block" />
             Projeto e desenvolvimento sob medida
           </p>
         </div>
@@ -137,7 +137,7 @@ function ColunaRodape({
 }) {
   return (
     <div>
-      <h3 className="sobrescrita font-sans text-marinho-200/65">{titulo}</h3>
+      <h3 className="sobrescrita font-sans text-marrom-200">{titulo}</h3>
       <ul className="mt-6 flex flex-col gap-3.5">{children}</ul>
     </div>
   );
@@ -155,7 +155,7 @@ function LinkRodape({
   return (
     <Link
       href={href}
-      className={`text-[0.875rem] font-light text-marinho-100/70 transition-colors duration-400 hover:text-marfim ${className ?? ""}`}
+      className={`text-[0.875rem] font-light text-marrom-100/85 transition-colors duration-400 hover:text-papel ${className ?? ""}`}
     >
       {children}
     </Link>
@@ -177,7 +177,7 @@ function IconeSocial({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={rotulo}
-      className="grid size-10 place-items-center border border-marinho-200/15 text-marinho-100/60 transition-colors duration-500 hover:border-carmim-500 hover:bg-carmim-500 hover:text-marfim-puro"
+      className="grid size-10 place-items-center border border-marrom-200/15 text-marrom-100/85 transition-colors duration-500 hover:border-marrom-500 hover:bg-marrom-500 hover:text-papel-puro"
     >
       {children}
     </a>

@@ -9,15 +9,15 @@ export function FaixaMarcas() {
   return (
     <section
       aria-label="Marcas presentes no acervo"
-      className="relative border-y border-marinho-500/10 bg-areia/45 py-9"
+      className="relative border-y border-marrom-500/10 bg-areia/45 py-9"
     >
       <Faixa duracao={58}>
         {marcasVitrine.map((marca) => (
           <span key={marca} className="flex items-center">
-            <span className="whitespace-nowrap px-9 font-display text-2xl font-light text-marinho-800/70 transition-colors duration-500 hover:text-marinho-900 md:text-3xl">
+            <span className="whitespace-nowrap px-9 font-display text-2xl font-light text-marrom-800/85 transition-colors duration-500 hover:text-marrom-900 md:text-3xl">
               {marca}
             </span>
-            <span className="size-1 rotate-45 bg-carmim-500/50" />
+            <span className="size-1 rotate-45 bg-bronze-500/50" />
           </span>
         ))}
       </Faixa>

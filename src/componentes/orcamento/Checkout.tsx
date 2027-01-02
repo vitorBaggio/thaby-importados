@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { empresa, equipe, linkWhatsAppPara } from "@/dados/empresa";
-import { AviaoDePapel, LacoTracejado } from "@/componentes/marca/RotaDeVoo";
+import { Simbolo, CurvaMonograma } from "@/componentes/marca/Monograma";
 import { PlaceholderProduto } from "@/componentes/catalogo/PlaceholderProduto";
 import { useOrcamento, type ItemOrcamento } from "./ContextoOrcamento";
 import { ControleQuantidade } from "./ControleQuantidade";
@@ -56,7 +56,7 @@ export function Checkout() {
     const plano = planejarEnvio(
       montarMensagemPedido({
         consultora: consultora.nome,
-        loja: empresa.nomeCurto,
+        loja: empresa.nome,
         linhas: itens,
         nomeCliente,
       }),
@@ -73,35 +73,35 @@ export function Checkout() {
       <section aria-labelledby="titulo-itens" className="lg:col-span-7">
         <h2
           id="titulo-itens"
-          className="font-display text-3xl font-light leading-tight text-marinho-900 md:text-4xl"
+          className="font-display text-3xl font-light leading-tight text-marrom-900 md:text-4xl"
         >
           Suas peças
         </h2>
 
-        <ul className="mt-8 divide-y divide-marinho-500/12 border-y border-marinho-500/12">
+        <ul className="mt-8 divide-y divide-marrom-500/12 border-y border-marrom-500/12">
           {itens.map((item) => (
             <LinhaItem key={item.id} item={item} />
           ))}
         </ul>
 
         <div className="mt-8 flex items-baseline justify-between gap-6">
-          <p className="sobrescrita text-marinho-700">Total estimado</p>
-          <ValorTotal className="font-display text-4xl font-light tabular-nums text-marinho-900 md:text-5xl" />
+          <p className="sobrescrita text-marrom-700">Total estimado</p>
+          <ValorTotal className="whitespace-nowrap font-display text-3xl font-light tabular-nums text-marrom-900 sm:text-4xl md:text-5xl" />
         </div>
-        <p className="mt-3 text-right text-[0.8125rem] font-light leading-relaxed text-marinho-700">
+        <p className="mt-3 text-right text-[0.8125rem] font-light leading-relaxed text-marrom-700">
           {NOTA_TOTAL}
           {sobConsulta && ` ${NOTA_SOB_CONSULTA}`}
         </p>
       </section>
 
       <section aria-labelledby="titulo-envio" className="lg:col-span-5">
-        <div className="relative overflow-hidden border border-marinho-500/12 bg-areia/45 p-6 sm:p-8 lg:sticky lg:top-32">
-          <LacoTracejado className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 text-marinho-500/12" />
+        <div className="relative overflow-hidden border border-marrom-500/12 bg-areia/45 p-6 sm:p-8 lg:sticky lg:top-32">
+          <CurvaMonograma className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 text-marrom-500/8" />
 
           <div className="relative">
             <h2
               id="titulo-envio"
-              className="font-display text-3xl font-light leading-tight text-marinho-900"
+              className="font-display text-3xl font-light leading-tight text-marrom-900"
             >
               Escolha quem vai te atender
             </h2>
@@ -116,10 +116,10 @@ export function Checkout() {
                       key={pessoa.numero}
                       className={cn(
                         "relative flex min-h-16 cursor-pointer items-center justify-between gap-3 border px-4 py-4 transition-colors duration-400",
-                        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-marinho-800",
+                        "has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-marrom-800",
                         marcada
-                          ? "border-carmim-600 bg-marfim-puro"
-                          : "border-marinho-500/25 bg-fundo/70 hover:border-marinho-500/60",
+                          ? "border-marrom-600 bg-papel-puro"
+                          : "border-marrom-500/25 bg-fundo/70 hover:border-marrom-500/60",
                       )}
                     >
                       <input
@@ -133,7 +133,7 @@ export function Checkout() {
                         }}
                         className="sr-only"
                       />
-                      <span className="font-sans text-[1rem] text-marinho-900">
+                      <span className="font-sans text-[1rem] text-marrom-900">
                         {pessoa.nome}
                       </span>
                       <span
@@ -141,8 +141,8 @@ export function Checkout() {
                         className={cn(
                           "grid size-5 shrink-0 place-items-center rounded-full border transition-colors duration-400",
                           marcada
-                            ? "border-carmim-600 bg-carmim-600 text-marfim-puro"
-                            : "border-marinho-500/40",
+                            ? "border-marrom-600 bg-marrom-600 text-papel-puro"
+                            : "border-marrom-500/40",
                         )}
                       >
                         {marcada && <Check size={11} strokeWidth={2.25} />}
@@ -156,7 +156,7 @@ export function Checkout() {
             <div className="mt-8 flex flex-col gap-2.5">
               <label
                 htmlFor="nome-cliente"
-                className="font-sans text-[0.625rem] uppercase tracking-[0.22em] text-marinho-700"
+                className="font-sans text-[0.625rem] uppercase tracking-[0.22em] text-marrom-700"
               >
                 Seu nome (opcional)
               </label>
@@ -167,7 +167,7 @@ export function Checkout() {
                 onChange={(evento) => setNomeCliente(evento.target.value)}
                 placeholder="Como podemos te chamar"
                 autoComplete="given-name"
-                className="border-0 border-b border-marinho-500/25 bg-transparent py-3 font-sans text-[0.9375rem] font-light text-marinho-900 placeholder:text-marinho-700/68 focus:border-marinho-500/60 focus:outline-none"
+                className="border-0 border-b border-marrom-500/25 bg-transparent py-3 font-sans text-[0.9375rem] font-light text-marrom-900 placeholder:text-marrom-700/90 focus:border-marrom-500/60 focus:outline-none"
               />
             </div>
 
@@ -176,15 +176,15 @@ export function Checkout() {
               onClick={enviar}
               disabled={!consultora || precosPendentes}
               aria-describedby="ajuda-envio"
-              className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-carmim-500 px-6 py-4 text-center font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marfim-puro transition-colors duration-500 hover:bg-carmim-600 disabled:cursor-not-allowed disabled:bg-marinho-500/15 disabled:text-marinho-800"
+              className="mt-8 flex min-h-14 w-full items-center justify-center gap-3 bg-marrom-500 px-4 py-4 text-center font-sans text-[0.75rem] uppercase tracking-[0.1em] sm:text-[0.8125rem] sm:tracking-[0.14em] text-papel-puro transition-colors duration-500 hover:bg-marrom-600 disabled:cursor-not-allowed disabled:bg-marrom-500/15 disabled:text-marrom-800"
             >
-              <AviaoDePapel className="h-4 w-4 shrink-0 [&_path]:fill-current" />
+              <Simbolo className="h-5 w-5 shrink-0" />
               {consultora ? `Enviar pedido para ${consultora.nome}` : "Enviar pedido"}
             </button>
 
             <p
               id="ajuda-envio"
-              className="mt-3 text-[0.8125rem] font-light leading-relaxed text-marinho-700"
+              className="mt-3 text-[0.8125rem] font-light leading-relaxed text-marrom-700"
             >
               {!consultora
                 ? "Escolha uma consultora para liberar o envio."
@@ -195,7 +195,7 @@ export function Checkout() {
 
             <div role="status" aria-live="polite">
               {envio?.passos === 1 && (
-                <div className="mt-6 border-t border-marinho-500/15 pt-5 text-[0.8125rem] font-light leading-relaxed text-marinho-800">
+                <div className="mt-6 border-t border-marrom-500/15 pt-5 text-[0.8125rem] font-light leading-relaxed text-marrom-800">
                   <p>
                     Pedido aberto no WhatsApp de {envio.nome}. Sua seleção continua
                     salva aqui, caso queira ajustar.
@@ -206,7 +206,7 @@ export function Checkout() {
                       href={envio.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-carmim-600 underline underline-offset-4 hover:text-carmim-500"
+                      className="text-bronze-600 underline underline-offset-4 hover:text-marrom-900"
                     >
                       Abrir de novo
                     </a>
@@ -236,7 +236,7 @@ function BotaoEsvaziar({ aoClicar }: { aoClicar: () => void }) {
     <button
       type="button"
       onClick={aoClicar}
-      className="mt-4 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marinho-700 transition-colors duration-400 hover:text-marinho-900"
+      className="mt-4 font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marrom-700 transition-colors duration-400 hover:text-marrom-900"
     >
       Esvaziar lista
     </button>
@@ -290,29 +290,29 @@ function EnvioEmDoisPassos({
   };
 
   return (
-    <div className="mt-6 border-t border-marinho-500/15 pt-5 text-[0.8125rem] font-light leading-relaxed text-marinho-800">
-      <p className="text-marinho-900">Seu pedido é grande, então vamos em 2 passos.</p>
+    <div className="mt-6 border-t border-marrom-500/15 pt-5 text-[0.8125rem] font-light leading-relaxed text-marrom-800">
+      <p className="text-marrom-900">Seu pedido é grande, então vamos em 2 passos.</p>
 
       <ol className="mt-4 flex flex-col gap-3">
         <li>
           <button
             type="button"
             onClick={copiar}
-            className="flex min-h-12 w-full items-center justify-center gap-2 border border-marinho-500/30 px-5 py-3 font-sans text-[0.75rem] uppercase tracking-[0.16em] text-marinho-900 transition-colors duration-500 hover:border-marinho-900"
+            className="flex min-h-12 w-full items-center justify-center gap-2 border border-marrom-500/30 px-5 py-3 font-sans text-[0.75rem] uppercase tracking-[0.16em] text-marrom-900 transition-colors duration-500 hover:border-marrom-900"
           >
             {copiado && <Check size={13} strokeWidth={2} aria-hidden="true" />}
             1. Copiar pedido
           </button>
-          {copiado && <p className="mt-2 text-marinho-900">Pedido copiado.</p>}
+          {copiado && <p className="mt-2 text-marrom-900">Pedido copiado.</p>}
         </li>
         <li>
           <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-12 w-full items-center justify-center gap-3 bg-carmim-500 px-5 py-3 text-center font-sans text-[0.75rem] uppercase tracking-[0.16em] text-marfim-puro transition-colors duration-500 hover:bg-carmim-600"
+            className="flex min-h-12 w-full items-center justify-center gap-3 bg-marrom-500 px-5 py-3 text-center font-sans text-[0.75rem] uppercase tracking-[0.16em] text-papel-puro transition-colors duration-500 hover:bg-marrom-600"
           >
-            <AviaoDePapel className="h-4 w-4 shrink-0 [&_path]:fill-current" />
+            <Simbolo className="h-5 w-5 shrink-0" />
             2. Abrir WhatsApp da {nome}
           </a>
           <p className="mt-2">Na conversa, cole a mensagem e envie.</p>
@@ -331,7 +331,7 @@ function EnvioEmDoisPassos({
           value={mensagem}
           rows={6}
           tabIndex={manual ? 0 : -1}
-          className="w-full resize-y border border-marinho-500/25 bg-fundo/70 p-3 font-sans text-[0.75rem] text-marinho-900"
+          className="w-full resize-y border border-marrom-500/25 bg-fundo/70 p-3 font-sans text-[0.75rem] text-marrom-900"
         />
       </label>
 
@@ -349,7 +349,7 @@ function LinhaItem({ item }: { item: ItemOrcamento }) {
         href={href}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-[4/5] overflow-hidden border border-marinho-500/10 bg-ladrilho"
+        className="relative block aspect-[4/5] overflow-hidden border border-marrom-500/10 bg-ladrilho"
       >
         {item.imagem ? (
           <Image
@@ -367,12 +367,12 @@ function LinhaItem({ item }: { item: ItemOrcamento }) {
       <div className="min-w-0">
         <Link
           href={href}
-          className="block text-[1rem] font-light leading-snug text-marinho-900 transition-colors duration-400 hover:text-carmim-600"
+          className="block text-[1rem] font-light leading-snug text-marrom-900 transition-colors duration-400 hover:text-bronze-600"
         >
           {item.nome}
         </Link>
 
-        <p className="mt-1.5 font-sans text-[0.75rem] tabular-nums text-marinho-700">
+        <p className="mt-1.5 font-sans text-[0.75rem] tabular-nums text-marrom-700">
           {item.codigo && <>Cód. {item.codigo} · </>}
           {temPreco(item) ? `${formatarBRL(item.preco)} cada` : "Valor sob consulta"}
         </p>
@@ -380,7 +380,7 @@ function LinhaItem({ item }: { item: ItemOrcamento }) {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <ControleQuantidade item={item} />
           {temPreco(item) && (
-            <p className="font-sans text-[0.9375rem] tabular-nums text-marinho-900">
+            <p className="font-sans text-[0.9375rem] tabular-nums text-marrom-900">
               <span className="sr-only">Subtotal: </span>
               {formatarBRL(subtotal(item))}
             </p>
@@ -394,26 +394,26 @@ function LinhaItem({ item }: { item: ItemOrcamento }) {
 function PedidoVazio() {
   return (
     <div className="relative mx-auto flex max-w-xl flex-col items-center overflow-hidden py-16 text-center">
-      <LacoTracejado className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 text-marinho-500/10" />
+      <CurvaMonograma className="pointer-events-none absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 text-marrom-500/8" />
 
-      <AviaoDePapel className="relative h-9 w-9 opacity-60" />
-      <h2 className="relative mt-8 font-display text-3xl font-light leading-tight text-marinho-900 md:text-4xl">
+      <Simbolo className="relative h-9 w-9 opacity-60" />
+      <h2 className="relative mt-8 font-display text-3xl font-light leading-tight text-marrom-900 md:text-4xl">
         Seu pedido ainda está vazio.
       </h2>
-      <p className="relative mt-5 text-[0.9375rem] font-light leading-relaxed legivel text-marinho-800">
+      <p className="relative mt-5 text-[0.9375rem] font-light leading-relaxed legivel text-marrom-800">
         Toque no + das peças que te interessam e elas aparecem aqui, com a soma
         pronta para enviar à consultora.
       </p>
       <div className="relative mt-10 flex flex-wrap justify-center gap-4">
         <Link
           href="/novidades"
-          className="inline-flex h-12 items-center bg-marinho-900 px-8 font-sans text-[0.75rem] uppercase tracking-[0.18em] text-marfim-puro transition-colors duration-500 hover:bg-marinho-800"
+          className="inline-flex h-12 items-center bg-marrom-900 px-8 font-sans text-[0.75rem] uppercase tracking-[0.18em] text-papel-puro transition-colors duration-500 hover:bg-marrom-800"
         >
           Ver novidades
         </Link>
         <Link
           href="/catalogo"
-          className="inline-flex h-12 items-center border border-marinho-500/30 px-8 font-sans text-[0.75rem] uppercase tracking-[0.18em] text-marinho-900 transition-colors duration-500 hover:border-marinho-900"
+          className="inline-flex h-12 items-center border border-marrom-500/30 px-8 font-sans text-[0.75rem] uppercase tracking-[0.18em] text-marrom-900 transition-colors duration-500 hover:border-marrom-900"
         >
           Ver catálogo
         </Link>

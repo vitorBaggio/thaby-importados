@@ -117,7 +117,7 @@ export function BuscaCabecalho() {
         aria-haspopup="dialog"
         aria-expanded={aberta}
         aria-keyshortcuts="/ Control+K"
-        className="grid size-10 place-items-center text-marinho-900 transition-opacity duration-400 hover:opacity-70"
+        className="grid size-10 place-items-center text-marrom-900 transition-opacity duration-400 hover:opacity-70"
       >
         <Search size={19} strokeWidth={1.25} />
       </button>
@@ -238,7 +238,7 @@ function PainelBusca({ aoFechar }: { aoFechar: () => void }) {
       <div
         aria-hidden="true"
         onClick={aoFechar}
-        className="absolute inset-0 bg-marinho-950/35 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-marrom-950/35 backdrop-blur-[2px]"
       />
 
       <motion.div
@@ -251,18 +251,18 @@ function PainelBusca({ aoFechar }: { aoFechar: () => void }) {
         animate={{ y: 0 }}
         exit={{ y: -16 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="grao relative flex h-full flex-col bg-fundo md:h-auto md:max-h-[85vh] md:border-b md:border-marinho-500/12 md:shadow-[0_24px_60px_-30px_rgba(10,18,38,0.45)]"
+        className="grao relative flex h-full flex-col bg-fundo md:h-auto md:max-h-[85vh] md:border-b md:border-marrom-500/12 md:shadow-[0_24px_60px_-30px_rgba(47,31,25,0.45)]"
       >
         <form
           role="search"
           onSubmit={aoEnviar}
-          className="area flex items-center gap-4 border-b border-marinho-500/12 py-5 md:py-7"
+          className="area flex items-center gap-4 border-b border-marrom-500/12 py-5 md:py-7"
         >
           <Search
             size={20}
             strokeWidth={1.25}
             aria-hidden="true"
-            className="shrink-0 text-marinho-700"
+            className="shrink-0 text-marrom-700"
           />
           <input
             ref={campoRef}
@@ -279,20 +279,20 @@ function PainelBusca({ aoFechar }: { aoFechar: () => void }) {
             aria-activedescendant={ativo >= 0 ? idOpcao(ativo) : undefined}
             autoComplete="off"
             enterKeyHint="search"
-            className="min-w-0 flex-1 border-0 bg-transparent font-display text-2xl font-light text-marinho-900 placeholder:text-marinho-700/70 focus:outline-none md:text-3xl [&::-webkit-search-cancel-button]:hidden"
+            className="min-w-0 flex-1 border-0 bg-transparent font-display text-2xl font-light text-marrom-900 placeholder:text-marrom-700/90 focus:outline-none md:text-3xl [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"
             onClick={aoFechar}
             aria-label="Fechar busca"
-            className="grid size-10 shrink-0 place-items-center text-marinho-900 transition-opacity duration-400 hover:opacity-70"
+            className="grid size-10 shrink-0 place-items-center text-marrom-900 transition-opacity duration-400 hover:opacity-70"
           >
             <X size={22} strokeWidth={1.25} />
           </button>
         </form>
 
         <div className="area flex-1 overflow-y-auto overscroll-contain pb-8 pt-4 md:flex-none">
-          <p aria-live="polite" className={cn(aviso ? "py-4 font-sans text-[0.875rem] font-light text-marinho-800/80" : "sr-only")}>
+          <p aria-live="polite" className={cn(aviso ? "py-4 font-sans text-[0.875rem] font-light text-marrom-800/85" : "sr-only")}>
             {aviso ??
               (buscando && total
                 ? `${total.toLocaleString("pt-BR")} ${total === 1 ? "peça encontrada" : "peças encontradas"}.`
@@ -305,13 +305,13 @@ function PainelBusca({ aoFechar }: { aoFechar: () => void }) {
                 setErro(false);
                 setTentativa((n) => n + 1);
               }}
-              className="font-sans text-[0.75rem] uppercase tracking-[0.16em] text-carmim-600 transition-colors duration-400 hover:text-carmim-700"
+              className="font-sans text-[0.75rem] uppercase tracking-[0.16em] text-bronze-600 transition-colors duration-400 hover:text-bronze-700"
             >
               Tentar de novo
             </button>
           )}
 
-          <ul id={idLista} role="listbox" aria-label="Sugestões" className="grid gap-1 md:grid-cols-2 md:gap-x-8">
+          <ul id={idLista} role="listbox" aria-label="Sugestões" className="grid grid-cols-1 gap-1 md:grid-cols-2 md:gap-x-8">
             {sugestoes.map((p, i) => (
               <li
                 key={p.id}
@@ -325,22 +325,22 @@ function PainelBusca({ aoFechar }: { aoFechar: () => void }) {
                   onClick={aoFechar}
                   onMouseEnter={() => setAtivo(i)}
                   className={cn(
-                    "flex items-center gap-4 border-b border-marinho-500/10 py-3 transition-colors duration-300",
-                    i === ativo && "bg-marinho-500/[0.06]",
+                    "flex items-center gap-4 border-b border-marrom-500/10 py-3 transition-colors duration-300",
+                    i === ativo && "bg-marrom-500/[0.06]",
                   )}
                 >
-                  <span className="relative block h-[3.75rem] w-12 shrink-0 overflow-hidden border border-marinho-500/10 bg-ladrilho">
+                  <span className="relative block h-[3.75rem] w-12 shrink-0 overflow-hidden border border-marrom-500/10 bg-ladrilho">
                     {p.foto && (
                       <Image src={p.foto} alt="" fill sizes="48px" className="object-contain p-1" />
                     )}
                   </span>
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
-                    <span className="truncate text-[0.9375rem] leading-snug text-marinho-900">{p.nome}</span>
+                    <span className="truncate text-[0.9375rem] leading-snug text-marrom-900">{p.nome}</span>
                     {p.marca && (
-                      <span className="sobrescrita truncate text-[0.5625rem] text-carmim-600">{p.marca}</span>
+                      <span className="sobrescrita truncate text-[0.5625rem] text-bronze-600">{p.marca}</span>
                     )}
                   </span>
-                  <span className="shrink-0 font-sans text-[0.8125rem] tabular-nums text-marinho-900">
+                  <span className="shrink-0 font-sans text-[0.8125rem] tabular-nums text-marrom-900">
                     {precoFormatado(p.preco) ?? "Sob consulta"}
                   </span>
                 </Link>
@@ -352,7 +352,7 @@ function PainelBusca({ aoFechar }: { aoFechar: () => void }) {
             <Link
               href={hrefBusca(termoLimpo)}
               onClick={aoFechar}
-              className="group mt-6 inline-flex items-center gap-3 font-sans text-[0.75rem] uppercase tracking-[0.16em] text-marinho-900 transition-colors duration-400 hover:text-carmim-600"
+              className="group mt-6 inline-flex items-center gap-3 font-sans text-[0.75rem] uppercase tracking-[0.16em] text-marrom-900 transition-colors duration-400 hover:text-bronze-600"
             >
               Ver todos os resultados para “{termoLimpo}”
               <ArrowRight

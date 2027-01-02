@@ -97,14 +97,14 @@ export function VitrineCatalogo({
         <BuscaDaUrl aoLer={setTermo} />
       </Suspense>
 
-      <div className="sticky top-[4.5rem] z-30 -mx-6 border-b border-marinho-500/10 bg-fundo/85 px-6 py-5 backdrop-blur-xl md:-mx-10 md:px-10 lg:top-[5rem]">
+      <div className="sticky top-[4.5rem] z-30 -mx-6 border-b border-marrom-500/10 bg-fundo/85 px-6 py-5 backdrop-blur-xl md:-mx-10 md:px-10 lg:top-[5rem]">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex w-full items-center gap-3 lg:max-w-md">
             <label className="group relative flex flex-1 items-center">
               <Search
                 size={16}
                 strokeWidth={1.4}
-                className="pointer-events-none absolute left-0 text-marinho-700/75 transition-colors duration-400 group-focus-within:text-carmim-500"
+                className="pointer-events-none absolute left-0 text-marrom-700/90 transition-colors duration-400 group-focus-within:text-bronze-500"
               />
               <input
                 type="search"
@@ -112,14 +112,14 @@ export function VitrineCatalogo({
                 onChange={(e) => setTermo(e.target.value)}
                 placeholder="Buscar por peça ou marca"
                 aria-label="Buscar no catálogo"
-                className="w-full border-0 border-b border-marinho-500/18 bg-transparent py-2.5 pl-7 pr-8 font-sans text-[0.875rem] font-light text-marinho-900 placeholder:text-marinho-700/70 focus:border-marinho-500/50 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+                className="w-full text-ellipsis border-0 border-b border-marrom-500/18 bg-transparent py-2.5 pl-6 pr-0 font-sans tracking-tight sm:tracking-normal not-placeholder-shown:pr-6 text-[0.8125rem] sm:pl-7 sm:pr-8 sm:text-[0.875rem] font-light text-marrom-900 placeholder:text-marrom-700/90 focus:border-marrom-500/50 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
               />
               {termo && (
                 <button
                   type="button"
                   onClick={() => setTermo("")}
                   aria-label="Limpar busca"
-                  className="absolute right-0 text-marinho-700/75 transition-colors duration-400 hover:text-marinho-900"
+                  className="absolute right-0 text-marrom-700/90 transition-colors duration-400 hover:text-marrom-900"
                 >
                   <X size={15} strokeWidth={1.5} />
                 </button>
@@ -132,16 +132,16 @@ export function VitrineCatalogo({
               onClick={() => setPainelAberto((v) => !v)}
               aria-expanded={painelAberto}
               className={cn(
-                "flex shrink-0 items-center gap-2 border px-4 py-2 font-sans text-[0.6875rem] uppercase tracking-[0.14em] transition-colors duration-400 lg:hidden",
+                "flex shrink-0 items-center gap-2 border px-3 py-2 font-sans text-[0.6875rem] uppercase tracking-[0.08em] transition-colors duration-400 lg:hidden",
                 painelAberto || comFiltro
-                  ? "border-marinho-900 text-marinho-900"
-                  : "border-marinho-500/25 text-marinho-700/80",
+                  ? "border-marrom-900 text-marrom-900"
+                  : "border-marrom-500/25 text-marrom-700/90",
               )}
             >
               <SlidersHorizontal size={13} strokeWidth={1.5} />
               Filtrar
               {superAtiva !== null && (
-                <span className="size-1.5 rounded-full bg-carmim-500" />
+                <span className="size-1.5 rounded-full bg-marrom-500" />
               )}
             </button>
           </div>
@@ -156,8 +156,8 @@ export function VitrineCatalogo({
                 className={cn(
                   "px-3 py-1.5 font-sans text-[0.6875rem] uppercase tracking-[0.12em] transition-colors duration-400",
                   ordenacao === opcao.valor
-                    ? "text-marinho-900"
-                    : "text-marinho-700/72 hover:text-marinho-700/90",
+                    ? "text-marrom-900"
+                    : "text-marrom-700/90 hover:text-marrom-900",
                 )}
               >
                 {opcao.rotulo}
@@ -189,7 +189,7 @@ export function VitrineCatalogo({
       </div>
 
       <div className="mt-10 flex items-center justify-between gap-6">
-        <p className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marinho-700/75">
+        <p className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marrom-700/90">
           {resultado.length === 0
             ? "Nenhuma peça encontrada"
             : `${resultado.length.toLocaleString("pt-BR")} ${resultado.length === 1 ? "peça" : "peças"}`}
@@ -202,7 +202,7 @@ export function VitrineCatalogo({
               setTermo("");
               setSuperAtiva(null);
             }}
-            className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-carmim-600 transition-colors duration-400 hover:text-carmim-500"
+            className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-bronze-600 transition-colors duration-400 hover:text-marrom-900"
           >
             Limpar filtros
           </button>
@@ -224,14 +224,14 @@ export function VitrineCatalogo({
 
           {restam > 0 && (
             <div className="mt-16 flex flex-col items-center gap-4">
-              <p className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marinho-700/70">
+              <p className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marrom-700/90">
                 Mostrando {mostrados.length.toLocaleString("pt-BR")} de{" "}
                 {resultado.length.toLocaleString("pt-BR")}
               </p>
               <button
                 type="button"
                 onClick={() => setVisiveis((v) => v + LOTE * 2)}
-                className="inline-flex items-center border border-marinho-500/28 px-9 py-3.5 font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marinho-900 transition-colors duration-500 hover:border-marinho-900 hover:bg-marinho-900 hover:text-marfim-puro"
+                className="inline-flex items-center border border-marrom-500/28 px-9 py-3.5 font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marrom-900 transition-colors duration-500 hover:border-marrom-900 hover:bg-marrom-900 hover:text-papel-puro"
               >
                 Ver mais
               </button>
@@ -243,12 +243,12 @@ export function VitrineCatalogo({
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-16 flex flex-col items-center gap-7 border border-dashed border-marinho-500/18 px-8 py-20 text-center"
+          className="mt-16 flex flex-col items-center gap-7 border border-dashed border-marrom-500/18 px-8 py-20 text-center"
         >
-          <p className="max-w-md text-fluid-lg font-light leading-snug equilibrio text-marinho-900/80">
+          <p className="max-w-md text-fluid-lg font-light leading-snug equilibrio text-marrom-900/80">
             Nada por aqui com esse filtro.
           </p>
-          <p className="max-w-md text-[0.9375rem] font-light leading-relaxed legivel text-marinho-800/75">
+          <p className="max-w-md text-[0.9375rem] font-light leading-relaxed legivel text-marrom-800/85">
             O acervo é grande e gira rápido. Se você já sabe o que procura, é
             mais rápido perguntar direto.
           </p>
@@ -258,7 +258,7 @@ export function VitrineCatalogo({
                 ? `Olá! Vim pelo site e estou procurando por "${termo}". Vocês têm?`
                 : "Olá! Vim pelo site e gostaria de ver o catálogo completo.",
             )}
-            variante="carmim"
+            variante="marca"
             externo
           >
             Perguntar no WhatsApp
@@ -295,8 +295,8 @@ function Chip({
       className={cn(
         "shrink-0 whitespace-nowrap border px-4 py-2 font-sans text-[0.6875rem] uppercase tracking-[0.14em] transition-colors duration-400",
         ativo
-          ? "border-marinho-900 bg-marinho-900 text-marfim-puro"
-          : "border-marinho-500/18 text-marinho-800/65 hover:border-marinho-500/40 hover:text-marinho-900",
+          ? "border-marrom-900 bg-marrom-900 text-papel-puro"
+          : "border-marrom-500/18 text-marrom-800/85 hover:border-marrom-500/40 hover:text-marrom-900",
       )}
     >
       {children}

@@ -3,7 +3,7 @@ import { Revelar } from "@/componentes/ui/Revelar";
 import { RevelarImagem } from "@/componentes/ui/RevelarImagem";
 import { CabecalhoSecao, Secao } from "@/componentes/ui/Secao";
 import { LinkSublinhado } from "@/componentes/ui/Botao";
-import { LacoTracejado } from "@/componentes/marca/RotaDeVoo";
+import { CurvaMonograma } from "@/componentes/marca/Monograma";
 import { asset } from "@/lib/asset";
 import { empresa } from "@/dados/empresa";
 
@@ -28,7 +28,7 @@ const pilares = [
 export function Manifesto() {
   return (
     <Secao className="overflow-hidden">
-      <LacoTracejado className="pointer-events-none absolute -right-40 top-10 h-[34rem] w-[34rem] text-marinho-500/10" />
+      <CurvaMonograma className="pointer-events-none absolute -right-40 top-10 h-[34rem] w-[34rem] text-marrom-500/8" />
 
       <div className="area relative">
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-20">
@@ -39,7 +39,7 @@ export function Manifesto() {
               titulo="Importar é escolher. E escolher bem leva tempo."
               apoio={
                 <>
-                  A Thaby nasceu de uma inconformidade simples: por que o que há de melhor lá fora
+                  A Casa Thaby nasceu de uma inconformidade simples: por que o que há de melhor lá fora
                   demora tanto para chegar aqui, e quando chega, chega
                   descaracterizado?
                 </>
@@ -47,13 +47,13 @@ export function Manifesto() {
             />
 
             <Revelar atraso={0.1} className="mt-12">
-              <div className="flex flex-col divide-y divide-marinho-500/12 border-y border-marinho-500/12">
+              <div className="flex flex-col divide-y divide-marrom-500/12 border-y border-marrom-500/12">
                 {pilares.map((pilar) => (
                   <div key={pilar.titulo} className="py-7">
-                    <h3 className="font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marinho-900/85">
+                    <h3 className="font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marrom-900/85">
                       {pilar.titulo}
                     </h3>
-                    <p className="mt-3 max-w-md text-[0.9375rem] font-light leading-relaxed legivel text-marinho-800/75">
+                    <p className="mt-3 max-w-md text-[0.9375rem] font-light leading-relaxed legivel text-marrom-800/85">
                       {pilar.texto}
                     </p>
                   </div>
@@ -69,7 +69,7 @@ export function Manifesto() {
           <div className="lg:col-span-6 lg:col-start-8 xl:col-span-6 xl:col-start-7">
             <Revelar deslocamento={40} className="lg:sticky lg:top-32">
               <figure className="relative">
-                <div className="relative aspect-[3/4] overflow-hidden border border-marinho-500/10 bg-ladrilho">
+                <div className="relative aspect-[3/4] overflow-hidden border border-marrom-500/10 bg-ladrilho">
                   <RevelarImagem>
                     <Image
                       src={asset("/categorias/acessorios-e-moda.webp")}
@@ -81,11 +81,11 @@ export function Manifesto() {
                   </RevelarImagem>
                 </div>
 
-                <div className="absolute -bottom-6 -left-6 hidden max-w-[15rem] border border-marinho-500/14 bg-fundo/95 p-6 backdrop-blur-sm md:block">
-                  <p className="font-display text-4xl font-light leading-none text-marinho-900">
+                <div className="absolute -bottom-6 -left-6 hidden max-w-[15rem] border border-marrom-500/14 bg-fundo/95 p-6 backdrop-blur-sm md:block">
+                  <p className="font-display text-4xl font-light leading-none text-marrom-900">
                     {empresa.fundacao}
                   </p>
-                  <p className="mt-3 font-sans text-[0.625rem] uppercase leading-relaxed tracking-[0.18em] text-marinho-700/75">
+                  <p className="mt-3 font-sans text-[0.625rem] uppercase leading-relaxed tracking-[0.18em] text-marrom-700/90">
                     Ano em que tudo começou
                   </p>
                 </div>

@@ -34,14 +34,14 @@ export function GradeProdutos({
 
       {restam > 0 && (
         <div className="mt-16 flex flex-col items-center gap-4">
-          <p className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marinho-700/70">
+          <p className="font-sans text-[0.6875rem] uppercase tracking-[0.18em] text-marrom-700/90">
             Mostrando {mostrados.length.toLocaleString("pt-BR")} de{" "}
             {produtos.length.toLocaleString("pt-BR")}
           </p>
           <button
             type="button"
             onClick={() => setVisiveis((v) => v + passo * 2)}
-            className="inline-flex h-13 items-center border border-marinho-500/28 px-9 py-3.5 font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marinho-900 transition-colors duration-500 hover:border-marinho-900 hover:bg-marinho-900 hover:text-marfim-puro"
+            className="inline-flex h-13 items-center border border-marrom-500/28 px-9 py-3.5 font-sans text-[0.8125rem] uppercase tracking-[0.16em] text-marrom-900 transition-colors duration-500 hover:border-marrom-900 hover:bg-marrom-900 hover:text-papel-puro"
           >
             Ver mais {Math.min(restam, passo * 2)}
           </button>
