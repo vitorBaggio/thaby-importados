@@ -1,18 +1,21 @@
 /**
  * Pipeline de assets da marca.
  *
- * - Converte o logo original (JPG com fundo branco) em PNG com canal alfa,
- *   usando "unmultiply" sobre branco para preservar o antialiasing das curvas.
- * - Otimiza as fotos de categoria e de produto para WebP/AVIF.
+ * - Lê os contornos do logo em `<origem>/assets/marca/*.svg` e gera os SVGs do
+ *   site (degradê e claro), o PNG dos dados estruturados, os ícones e o card de
+ *   compartilhamento.
+ * - Otimiza as fotos de categoria e de produto para WebP.
  *
- * Uso: node scripts/prepare-assets.mjs <pasta-de-origem>
+ * Uso: node scripts/prepare-assets.mjs <pasta-de-origem> [--so-marca]
+ *   --so-marca  gera só a parte da marca, sem tocar em categorias e produtos.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const SRC = process.argv[2];
-if (!SRC) {
+const SO_MARCA = process.argv.includes('--so-marca');
+if (!SRC || SRC.startsWith('--')) {
   console.error('Informe a pasta de origem dos assets.');
   process.exit(1);
 }
@@ -27,65 +30,63 @@ const dirs = {
 };
 for (const d of Object.values(dirs)) fs.mkdirSync(d, { recursive: true });
 
-/** Remove o fundo branco preservando as bordas suaves (unmultiply alpha). */
-async function removeWhite(inputPath, outputPath, size = 1024) {
-  const img = sharp(inputPath).ensureAlpha();
-  const { data, info } = await img.raw().toBuffer({ resolveWithObject: true });
-  const out = Buffer.alloc(data.length);
-
-  for (let i = 0; i < data.length; i += 4) {
-    const r = data[i];
-    const g = data[i + 1];
-    const b = data[i + 2];
-
-    // Alfa derivado da distância até o branco puro.
-    const a = 255 - Math.min(r, g, b);
-
-    if (a === 0) {
-      out[i] = out[i + 1] = out[i + 2] = out[i + 3] = 0;
-      continue;
-    }
-
-    const k = 255 / a;
-    out[i] = Math.max(0, Math.min(255, Math.round((r - (255 - a)) * k)));
-    out[i + 1] = Math.max(0, Math.min(255, Math.round((g - (255 - a)) * k)));
-    out[i + 2] = Math.max(0, Math.min(255, Math.round((b - (255 - a)) * k)));
-    out[i + 3] = a;
-  }
-
-  await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .trim({ threshold: 1 })
-    .resize({ width: size, height: size, fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png({ compressionLevel: 9 })
-    .toFile(outputPath);
-}
-
-/** Versão monocromática do logo, para usos sobre fundo escuro/claro. */
-async function tintLogo(inputPath, outputPath, hex) {
-  const { data, info } = await sharp(inputPath).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  const out = Buffer.alloc(data.length);
-  for (let i = 0; i < data.length; i += 4) {
-    out[i] = r;
-    out[i + 1] = g;
-    out[i + 2] = b;
-    out[i + 3] = data[i + 3];
-  }
-  await sharp(out, { raw: { width: info.width, height: info.height, channels: 4 } })
-    .png({ compressionLevel: 9 })
-    .toFile(outputPath);
-}
-
 async function optimize(inputPath, outDir, slug, width) {
   const base = sharp(inputPath).resize({ width, withoutEnlargement: true });
   await base.clone().webp({ quality: 82, effort: 6 }).toFile(path.join(outDir, `${slug}.webp`));
 }
 
-const logoSrc = path.join(SRC, 'assets', 'logo-original.jpg');
-await removeWhite(logoSrc, path.join(dirs.brand, 'logo.png'));
-await tintLogo(path.join(dirs.brand, 'logo.png'), path.join(dirs.brand, 'logo-ivory.png'), '#F5F2EC');
+/* ---------------------------------------------------------------- */
+/* Logo                                                              */
+/* ---------------------------------------------------------------- */
+
+const MARROM = '#7e5c50';
+const BRONZE = '#634a2d';
+const PAPEL = '#f5f5f5';
+
+/** Lê um SVG fonte: o quadro, o título e os contornos, sem a cor. */
+function lerContornos(nome) {
+  const svg = fs.readFileSync(path.join(SRC, 'assets', 'marca', `${nome}.svg`), 'utf8');
+  const [, largura, altura] = svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
+  return {
+    largura: Number(largura),
+    altura: Number(altura),
+    titulo: svg.match(/<title>([^<]*)<\/title>/)[1],
+    tracos: [...svg.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]),
+  };
+}
+
+/** O degradê horizontal da marca atravessa a arte inteira, de ponta a ponta. */
+function degrade(id, largura) {
+  return `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${largura}" y2="0"><stop stop-color="${MARROM}"/><stop offset="1" stop-color="${BRONZE}"/></linearGradient>`;
+}
+
+function montarSvg(nome, variante) {
+  const { largura, altura, titulo, tracos } = lerContornos(nome);
+  const id = `casa-thaby-${nome}`;
+  const cor = variante === 'claro' ? PAPEL : `url(#${id})`;
+  const defs = variante === 'claro' ? '' : `<defs>${degrade(id, largura)}</defs>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${largura} ${altura}" width="${largura}" height="${altura}"><title>${titulo}</title>${defs}<g fill="${cor}">${tracos.map((d) => `<path d="${d}"/>`).join('')}</g></svg>\n`;
+}
+
+for (const nome of ['simbolo', 'assinatura', 'logo']) {
+  fs.writeFileSync(path.join(dirs.brand, `${nome}.svg`), montarSvg(nome, 'cor'));
+  fs.writeFileSync(path.join(dirs.brand, `${nome}-claro.svg`), montarSvg(nome, 'claro'));
+}
+
+/** Rasteriza uma arte com a largura pedida, sem perder nitidez. */
+function rasterizar(nome, variante, largura) {
+  const densidade = Math.min(2400, (72 * largura * 2) / lerContornos(nome).largura);
+  return sharp(Buffer.from(montarSvg(nome, variante)), { density: Math.max(72, densidade) })
+    .resize({ width: largura })
+    .png()
+    .toBuffer();
+}
+
+/** Logo quadrado dos dados estruturados: buscadores pedem imagem rasterizada. */
+await sharp({ create: { width: 1024, height: 1024, channels: 4, background: PAPEL } })
+  .composite([{ input: await rasterizar('logo', 'cor', 800), gravity: 'center' }])
+  .png({ compressionLevel: 9 })
+  .toFile(path.join(dirs.brand, 'logo.png'));
 console.log('logo processado');
 
 /* ---------------------------------------------------------------- */
@@ -93,61 +94,37 @@ console.log('logo processado');
 /* ---------------------------------------------------------------- */
 
 const APP = path.join(ROOT, 'src', 'app');
-const MARFIM = { r: 0xfd, g: 0xfb, b: 0xf7, alpha: 1 };
-const logoTransparente = path.join(dirs.brand, 'logo.png');
 
-/** Favicon / touch icon: arte original sobre o marfim da marca. */
-async function gerarIcone(lado, destino, margem = 0.1) {
-  const interno = Math.round(lado * (1 - margem * 2));
-  const arte = await sharp(logoTransparente)
-    .resize(interno, interno, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .toBuffer();
+/** Favicon / touch icon: o monograma claro sobre o marrom da marca. */
+async function gerarIcone(lado, destino, ocupacao) {
+  const { largura, altura } = lerContornos('simbolo');
+  const arte = await rasterizar('simbolo', 'claro', Math.round((lado * ocupacao * largura) / altura));
 
-  await sharp({
-    create: { width: lado, height: lado, channels: 4, background: MARFIM },
-  })
+  await sharp({ create: { width: lado, height: lado, channels: 4, background: MARROM } })
     .composite([{ input: arte, gravity: 'center' }])
     .png({ compressionLevel: 9 })
     .toFile(destino);
 }
 
-await gerarIcone(512, path.join(APP, 'icon.png'));
-await gerarIcone(180, path.join(APP, 'apple-icon.png'), 0.08);
+await gerarIcone(512, path.join(APP, 'icon.png'), 0.76);
+await gerarIcone(180, path.join(APP, 'apple-icon.png'), 0.66);
 
 /**
- * Card de compartilhamento (1200×630). Sem texto renderizado: o logo já traz
- * o nome, e depender de fonte instalada no sistema quebraria o build noutra máquina.
+ * Card de compartilhamento (1200×630). Sem texto renderizado: o logo já traz o
+ * nome e a frase em contornos, e depender de fonte instalada no sistema
+ * quebraria o resultado noutra máquina.
  */
 async function gerarOpenGraph(destino) {
-  const largura = 1200;
-  const altura = 630;
-
-  const arte = await sharp(logoTransparente)
-    .resize(430, 430, { fit: 'contain', background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .toBuffer();
-
-  const fundo = Buffer.from(
-    `<svg width="${largura}" height="${altura}" xmlns="http://www.w3.org/2000/svg">
-       <defs>
-         <radialGradient id="brilho" cx="50%" cy="42%" r="62%">
-           <stop offset="0%" stop-color="#ffffff"/>
-           <stop offset="100%" stop-color="#efe9df"/>
-         </radialGradient>
-       </defs>
-       <rect width="${largura}" height="${altura}" fill="url(#brilho)"/>
-       <rect x="26" y="26" width="${largura - 52}" height="${altura - 52}" fill="none" stroke="#3b548f" stroke-opacity="0.28" stroke-width="1"/>
-       <rect x="${largura / 2 - 46}" y="${altura - 118}" width="92" height="2" fill="#bb3c45"/>
-     </svg>`,
-  );
-
-  await sharp(fundo)
-    .composite([{ input: arte, top: 78, left: Math.round(largura / 2 - 215) }])
+  await sharp({ create: { width: 1200, height: 630, channels: 4, background: MARROM } })
+    .composite([{ input: await rasterizar('logo', 'claro', 640), gravity: 'center' }])
     .png({ compressionLevel: 9 })
     .toFile(destino);
 }
 
 await gerarOpenGraph(path.join(APP, 'opengraph-image.png'));
 console.log('ícones e open graph gerados');
+
+if (SO_MARCA) process.exit(0);
 
 const manifest = JSON.parse(fs.readFileSync(path.join(SRC, 'catalogo.json'), 'utf8'));
 const slugify = (s) =>

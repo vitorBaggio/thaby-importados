@@ -4,50 +4,37 @@ import { asset } from "@/lib/asset";
 import { empresa } from "@/dados/empresa";
 
 type Props = {
-  /** `cor` usa a arte original; `marfim` é a redução monocromática para fundo escuro. */
-  variante?: "cor" | "marfim";
-  tamanho?: number;
+  /** `cor` é o degradê da marca; `claro` é o logo chapado para fundo marrom. */
+  variante?: "cor" | "claro";
+  /** Defina a altura aqui (`h-10`); a largura acompanha a proporção da arte. */
   className?: string;
   prioridade?: boolean;
 };
 
 /*
-  Com o site em fundo claro, o padrão passa a ser a arte original em cores — o
-  azul em degradê e o avião carmim aparecem como a marca foi desenhada. A
-  redução monocromática fica reservada aos blocos escuros (rodapé, cortina).
+  As artes são SVGs estáticos gerados por `scripts/prepare-assets.mjs`. Carregar
+  como imagem, e não embutir no HTML, tem dois motivos: o arquivo fica em cache
+  entre as páginas e o id do degradê vive isolado dentro de cada arquivo, então
+  vários logos na mesma página nunca disputam o mesmo id.
 */
-export function Logo({
-  variante = "cor",
-  tamanho = 56,
-  className,
-  prioridade = false,
-}: Props) {
-  return (
-    <Image
-      src={asset(variante === "cor" ? "/marca/logo.png" : "/marca/logo-ivory.png")}
-      alt={empresa.nome}
-      width={tamanho}
-      height={tamanho}
-      priority={prioridade}
-      className={cn("h-auto w-auto select-none", className)}
-      style={{ height: tamanho, width: tamanho }}
-    />
-  );
+function arte(nome: string, largura: number, altura: number) {
+  return function Arte({ variante = "cor", className, prioridade = false }: Props) {
+    return (
+      <Image
+        src={asset(`/marca/${nome}${variante === "claro" ? "-claro" : ""}.svg`)}
+        alt={empresa.nome}
+        width={largura}
+        height={altura}
+        priority={prioridade}
+        unoptimized
+        className={cn("w-auto max-w-none select-none", className)}
+      />
+    );
+  };
 }
 
-/**
- * Assinatura tipográfica — usada onde o emblema circular ficaria pequeno demais
- * para ser legível (rodapé em coluna, listas, menu mobile).
- */
-export function Assinatura({ className }: { className?: string }) {
-  return (
-    <span className={cn("flex flex-col leading-none", className)}>
-      <span className="font-display text-2xl font-normal tracking-tight text-marinho-900">
-        {empresa.nomeCurto}
-      </span>
-      <span className="sobrescrita mt-1 text-[0.5rem] text-carmim-500">
-        Importados
-      </span>
-    </span>
-  );
-}
+/** Logo completo: símbolo, nome em caixa alta e a frase da marca. */
+export const Logo = arte("logo", 898, 585);
+
+/** Assinatura horizontal: símbolo e nome lado a lado, legível em pouca altura. */
+export const Assinatura = arte("assinatura", 495, 100);
