@@ -82,7 +82,7 @@ function PaginaSuper({ categoria }: { categoria: Categoria }) {
 
       <CabecalhoPagina
         trilha={trilha}
-        sobrescrita={`${categoria.subcategorias.length} frentes · ${categoria.total.toLocaleString("pt-BR")} peças`}
+        sobrescrita={`${categoria.subcategorias.length} ${categoria.subcategorias.length === 1 ? "frente" : "frentes"} · ${categoria.total.toLocaleString("pt-BR")} peças`}
         titulo={categoria.nome}
         apoio={resumoCategoria(categoria)}
         extra={

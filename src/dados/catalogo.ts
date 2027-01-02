@@ -401,7 +401,7 @@ export function resumoCategoria(c: Categoria | Subcategoria): string {
   if ("super" in c) {
     return (
       RESUMO_SUPER[c.slug] ??
-      `${c.subcategorias.length} frentes, ${c.total.toLocaleString("pt-BR")} peças no acervo.`
+      `${c.subcategorias.length} ${c.subcategorias.length === 1 ? "frente" : "frentes"}, ${c.total.toLocaleString("pt-BR")} peças no acervo.`
     );
   }
   const sup = superDeSub.get(c.id);
