@@ -1,8 +1,9 @@
-# Thaby Importados — site institucional e catálogo
+# Casa Thaby: site institucional e catálogo
 
 **▶ Ver no ar: https://vitorbaggio.github.io/thaby-importados**
 
-Site de vitrine da **Thaby Importados** (Sorriso/MT). Não é loja com checkout:
+Site de vitrine da **Casa Thaby** (antiga Thaby Importados; domínio, repositório
+e redes seguem com o nome anterior). Não é loja com checkout:
 a venda acontece no WhatsApp, então o site existe para apresentar a marca,
 expor o acervo e entregar o cliente na conversa com a mensagem já escrita.
 
@@ -41,6 +42,7 @@ Scripts:
 - `npm run typecheck` — `tsc --noEmit`
 - `npm run lint` — ESLint
 - `npm run assets` — regenera logo, ícones, OG image e fotos otimizadas
+  (`npm run assets -- --so-marca` gera só a parte da marca)
 
 ## Estrutura
 
@@ -53,7 +55,7 @@ src/
     sobre/  contato/       institucional
     sitemap.ts  robots.ts  SEO
   componentes/
-    marca/                 logo, rota de voo, avião de papel, ícones sociais
+    marca/                 logo, monograma e seus motivos, abertura, ícones sociais
     layout/                cabeçalho, rodapé, botão flutuante
     ui/                    botões, revelações, faixa, seção
     catalogo/              cartões de produto e categoria, vitrine
@@ -71,28 +73,30 @@ scripts/prepare-assets.mjs pipeline de imagens
 
 ## Decisões que valem contexto
 
-**Cores nascem do logo.** `#3b548f` (azul) e `#bb3c45` (carmim) são as cores
-oficiais cadastradas pela loja. A escala em `globals.css` foi derivada delas.
-Não há dourado de propósito: o contraste frio/quente já é a assinatura.
+**Cores nascem do logo.** `#7e5c50` (marrom) e `#f5f5f5` (papel) são as cores
+oficiais. No fundo claro o logo usa um degradê horizontal de `#7e5c50` a
+`#634a2d`; essa ponta virou o bronze dos detalhes. As escalas `marrom-*` e
+`bronze-*` em `globals.css` foram derivadas daí.
 
-**Fundo claro, azul como tinta.** O papel é `#fbf9f5` — branco quente, não
-branco puro: a diferença é de poucos pontos, mas é o que separa "papel" de
-"tela de escritório" e faz o azul assentar em vez de vibrar. Duas ilhas
-permanecem escuras de propósito: a seção **Processo** (quebra de ritmo no meio
-da página) e o **rodapé** (ancora a base e devolve a marca ao fim da leitura).
+**Logo em contornos, sem fonte paga.** As fontes do logo (BrownSugar e The
+Seasons) não entram no projeto. Os contornos ficam em
+`dados-fonte/assets/marca/` e `scripts/prepare-assets.mjs` gera as artes de
+`public/marca/`. Títulos usam Gilda Display e a interface usa Montserrat.
 
-**Contraste foi medido, não estimado.** Inverter um tema não é trocar cores:
-texto claro a 40% sobre marinho rende contraste alto, mas azul a 40% sobre
-quase-branco despenca para ~2,4:1. Toda a escala de texto secundário foi
-recalculada para o piso de 4,5:1 (3:1 em corpo grande), verificando a cor
+**Fundo claro, marrom como tinta.** Duas ilhas permanecem escuras de propósito:
+a seção **Processo** (quebra de ritmo no meio da página) e o **rodapé** (ancora a
+base e devolve a marca ao fim da leitura).
+
+**Contraste foi medido, não estimado.** Toda a escala de texto
+secundário foi calculada para o piso de 4,5:1, verificando a cor
 composta real de cada elemento sobre o fundo do seu container.
 
 **Os ladrilhos de foto têm filete.** Os packshots têm fundo branco; sem a
 moldura de `1px` eles sangrariam direto na página.
 
-**A rota tracejada é o motivo da marca.** O logo tem um laço pontilhado com um
-avião de papel. Em `RotaDeVoo.tsx` esse traço atravessa a página, revelado por
-máscara conforme a seção entra, com o avião correndo o caminho pelo scroll.
+**O monograma é o motivo da marca.** Em `Monograma.tsx`, a curva do C vira marca
+d'água, o símbolo assina os botões de conversa e um filete se abre a partir dele
+entre as seções, no ritmo do scroll.
 
 **Preço real, com âncora no WhatsApp.** Cada peça mostra o valor de referência
 do acervo (vindo da API), mas todo CTA leva ao WhatsApp para confirmar
